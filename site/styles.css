@@ -784,16 +784,25 @@ section[id] {
 
 .graph-node.is-outbound {
   border-color: var(--accent-primary);
-  background: var(--accent-soft);
+  background: var(--surface-elevated);
+  background: color-mix(in srgb, var(--accent-primary) 11%, var(--surface-elevated));
 }
 
 .graph-node.is-inbound {
   border-style: dashed;
   border-color: var(--edge-in);
+  background: var(--surface-elevated);
 }
 
 .graph-node.is-dimmed {
-  opacity: 0.4;
+  background: var(--surface-card);
+  border-color: var(--border-subtle);
+  color: var(--text-tertiary);
+}
+
+.graph-node.is-dimmed .node-stage {
+  color: var(--text-tertiary);
+  opacity: 0.72;
 }
 
 .graph-readout {
