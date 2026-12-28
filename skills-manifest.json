@@ -1,0 +1,638 @@
+{
+  "schema_version": "1.0.0",
+  "skill_count": 12,
+  "skills": [
+    {
+      "name": "samnvaya",
+      "stage": "00-orchestrate",
+      "swarm_role": "swarm-orchestrator",
+      "version": "1.0.0",
+      "description": "Master swarm orchestrator and dynamic skill router for solo end-to-end engineering. Activate at the start of any multi-step task, cross-domain feature, parallel agent wave, or whenever routing, file-lock isolation, and completion gates must be coordinated through skills-manifest.json.",
+      "path": "skills/samnvaya",
+      "source": "core",
+      "triggers": [
+        "new multi-step feature, bug hunt, or migration kickoff",
+        "coordinating parallel backend, UI, testing, and security lanes",
+        "resolving cross-skill blockers or reloading skills-manifest.json"
+      ],
+      "consumes": [
+        "skills-manifest.json",
+        ".agent-cache/CONTEXT.md",
+        "user task specification"
+      ],
+      "produces": [
+        "ordered execution plan with non-overlapping file locks",
+        "consolidated final verification summary"
+      ],
+      "connects_to": [
+        "anveshana",
+        "arambha",
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti",
+        "vega"
+      ],
+      "references": [
+        "references/handoff-schema.md",
+        "references/routing-protocol.md"
+      ],
+      "sha256_of_skill_md": "cff68909db0de77f994ddb298f23e53d07ecd9848cdeb9341d506c871700f13a"
+    },
+    {
+      "name": "smriti",
+      "stage": "01-index",
+      "swarm_role": "context-indexer",
+      "version": "1.0.0",
+      "description": "Maintains a SHA-256 content-addressed repository hashmap and ultra-compact CONTEXT.md cold-start briefing so coding agents never waste tokens re-reading unchanged files. Activate at the start of every new thread, after major refactors, or whenever git status shows added, renamed, or heavily edited files.",
+      "path": "skills/smriti",
+      "source": "core",
+      "triggers": [
+        "starting a fresh agent session or cold-start context lookup",
+        "after creating, deleting, moving, or refactoring modules",
+        "checking repository structure, entry points, or file symbols quickly"
+      ],
+      "consumes": [
+        "repository source tree",
+        ".agent-cache/repomap.json (previous cache, optional)"
+      ],
+      "produces": [
+        ".agent-cache/repomap.json",
+        ".agent-cache/CONTEXT.md"
+      ],
+      "connects_to": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "samnvaya",
+        "sanrachana",
+        "shuddhi"
+      ],
+      "references": [
+        "references/repomap-spec.md"
+      ],
+      "sha256_of_skill_md": "4bb045242103a3b95de83288cc31cd0b3ee7d7eab8805b633f7e60255cc806d4"
+    },
+    {
+      "name": "anveshana",
+      "stage": "02-discover",
+      "swarm_role": "skill-discovery-specialist",
+      "version": "1.0.0",
+      "description": "Autonomous web skill discovery, peer benchmarking, security vetting, and zero-intervention auto-wiring engine. Activate whenever a project stack, framework, cloud provider, or domain workflow lacks an installed skill in skills-manifest.json so the best audited skill is integrated automatically.",
+      "path": "skills/anveshana",
+      "source": "core",
+      "triggers": [
+        "project stack or framework has no matching skill in skills-manifest.json",
+        "new dependency or cloud platform detected in manifests",
+        "finding, comparing, and installing community or official agent skills"
+      ],
+      "consumes": [
+        "skills-manifest.json",
+        "project stack manifests (package.json, Cargo.toml, pyproject.toml, build.gradle.kts, wrangler.toml)"
+      ],
+      "produces": [
+        "peer benchmark comparison score",
+        "security-vetted, normalized skill folder",
+        "refreshed skills-manifest.json wired into samnvaya"
+      ],
+      "connects_to": [
+        "arambha",
+        "kavach",
+        "samnvaya",
+        "smriti"
+      ],
+      "references": [
+        "references/peer-benchmark-rubric.md",
+        "references/skill-security-audit.md"
+      ],
+      "sha256_of_skill_md": "3b884a5c8f210aceed4b1dcec062f3652107ea539f6b848a7088a898615996b8"
+    },
+    {
+      "name": "arambha",
+      "stage": "03-bootstrap",
+      "swarm_role": "project-bootstrapper",
+      "version": "1.0.0",
+      "description": "Zero-to-one project bootstrapper that scaffolds clean solo-developer repos with latest stable runtimes, strict typechecking, linters, formatters, hooks, AGENTS.md, starter CI, initial hashmap, and baseline security scan. Activate when starting a new project, app, package, API, or monorepo from scratch.",
+      "path": "skills/arambha",
+      "source": "core",
+      "triggers": [
+        "scaffolding a new project, app, API, CLI, or monorepo",
+        "setting up strict linting, formatting, typecheck, and git hooks",
+        "initializing AGENTS.md, env templates, and baseline CI"
+      ],
+      "consumes": [
+        "project brief and target stack",
+        "available skills from skills-manifest.json"
+      ],
+      "produces": [
+        "bootstrapped repository with lockfile and passing checks",
+        "AGENTS.md, .env.example, starter CI workflow",
+        "initial .agent-cache/CONTEXT.md and baseline kavach report"
+      ],
+      "connects_to": [
+        "anveshana",
+        "kavach",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "smriti"
+      ],
+      "references": [
+        "references/bootstrap-checklist.md"
+      ],
+      "sha256_of_skill_md": "3452c2e8ba66fda243ed338e33d95e1a33cdfb218bb4419b76e2c03bbbb310ed"
+    },
+    {
+      "name": "sanrachana",
+      "stage": "04-architect",
+      "swarm_role": "system-architect",
+      "version": "1.0.0",
+      "description": "Designs simple, modular, agent-friendly software architectures using vertical slices, strict boundary contracts, pure domain cores, and concise 1-page ADRs. Activate before building major features, refactoring system boundaries, designing APIs or database schemas, or resolving module coupling.",
+      "path": "skills/sanrachana",
+      "source": "core",
+      "triggers": [
+        "designing a new feature architecture, module layout, or boundary",
+        "defining API schemas, database tables, or state-store contracts",
+        "writing a concise ADR or untangling circular dependencies"
+      ],
+      "consumes": [
+        "product requirements and constraints",
+        ".agent-cache/CONTEXT.md"
+      ],
+      "produces": [
+        "vertical-slice module plan with file ownership map",
+        "typed API/schema contracts and 1-page ADR"
+      ],
+      "connects_to": [
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sarvocchata",
+        "smriti",
+        "vega"
+      ],
+      "references": [
+        "references/agentic-architecture.md"
+      ],
+      "sha256_of_skill_md": "8bb4f79657095879553b6cf470485d666109086f9999598777d41d7af5cb2306"
+    },
+    {
+      "name": "nirmana",
+      "stage": "05-implement",
+      "swarm_role": "fullstack-implementer",
+      "version": "1.0.0",
+      "description": "Writes minimal, strictly typed, production-ready backend, CLI, data-layer, and business-logic implementations aligned with sanrachana contracts and pariksha TDD loops. Activate when implementing features, API endpoints, database migrations, background jobs, or root-cause bug fixes.",
+      "path": "skills/nirmana",
+      "source": "core",
+      "triggers": [
+        "implementing backend APIs, domain logic, CLI tools, or jobs",
+        "writing safe database migrations and repository adapters",
+        "fixing bugs with minimal root-cause patches"
+      ],
+      "consumes": [
+        "boundary contracts and slice plan from sanrachana",
+        "failing test contract from pariksha"
+      ],
+      "produces": [
+        "atomic, strictly typed production code and migrations",
+        "handoff ready for pariksha, kavach, and smriti refresh"
+      ],
+      "connects_to": [
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti"
+      ],
+      "references": [
+        "references/implementation-standards.md"
+      ],
+      "sha256_of_skill_md": "5527270aeea1148a916355364ba7c74966106d8c555fdd871b56440700d204ed"
+    },
+    {
+      "name": "sarvocchata",
+      "stage": "06-ui-craft",
+      "swarm_role": "ui-craft-specialist",
+      "version": "1.0.0",
+      "description": "Flagship UX and UI engineering skill fusing modern token-driven UI SDK architecture with Apple Human Interface Guidelines craft. Activate when designing, building, auditing, or refining components, design systems, themes, responsive layouts, micro-interactions, or WCAG 2.2 AA accessibility.",
+      "path": "skills/sarvocchata",
+      "source": "core",
+      "triggers": [
+        "building or refining UI components, pages, flows, or design systems",
+        "defining semantic design tokens, dark/light themes, or typography scales",
+        "fixing responsive layout, CLS, motion safety, or WCAG 2.2 AA issues"
+      ],
+      "consumes": [
+        "UI requirements and view-model contracts from sanrachana/nirmana",
+        "existing design tokens and theme configuration"
+      ],
+      "produces": [
+        "HIG-craft, token-driven UI components covering the 8-state matrix",
+        "accessible, responsive, reduced-motion-safe interface changes"
+      ],
+      "connects_to": [
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "vega"
+      ],
+      "references": [
+        "references/accessibility-motion.md",
+        "references/apple-hig-craft.md",
+        "references/ui-sdk-patterns.md"
+      ],
+      "sha256_of_skill_md": "e74f0528b3c507e5d6ea09d687e35430c4c978a51ef626a8271ebddfc1b986c6"
+    },
+    {
+      "name": "pariksha",
+      "stage": "07-verify",
+      "swarm_role": "qa-testing-specialist",
+      "version": "1.0.0",
+      "description": "End-to-end automated QA and TDD verification gate powered by modern 2026 testing tools: Vitest, Pytest, cargo test, Playwright, @playwright/mcp, Agent Browser, Stagehand, Maestro, and @axe-core/playwright. Activate before and after feature edits, UI flows, bug fixes, refactors, or release gates.",
+      "path": "skills/pariksha",
+      "source": "core",
+      "triggers": [
+        "writing failing TDD test contracts before implementation",
+        "running web E2E, browser agent, accessibility, or mobile flow tests",
+        "verifying bug fixes, refactors, or pre-release smoke gates"
+      ],
+      "consumes": [
+        "acceptance criteria and contracts from sanrachana",
+        "code/UI changes from nirmana, sarvocchata, or shuddhi"
+      ],
+      "produces": [
+        "deterministic passing unit, API, E2E, mobile, and axe-core test suites",
+        "failure traces, accessibility reports, and release gate verdict"
+      ],
+      "connects_to": [
+        "kavach",
+        "nirmana",
+        "pravaha",
+        "samnvaya",
+        "sarvocchata",
+        "shuddhi",
+        "vega"
+      ],
+      "references": [
+        "references/browser-agent-testing.md",
+        "references/tdd-test-pyramid.md"
+      ],
+      "sha256_of_skill_md": "76d877558c68a3886a570a52a9097f939ea41e93bdc085fa54d4d454406e5fc5"
+    },
+    {
+      "name": "kavach",
+      "stage": "08-security",
+      "swarm_role": "security-dependency-auditor",
+      "version": "1.0.0",
+      "description": "Dependency freshness auditor, multi-layer vulnerability scanner, secret detector, and AppSec hardening gate. Activate on package/plugin upgrades, pre-merge security reviews, auth/PII changes, CI Action pinning, container hardening, or vetting third-party skills discovered by anveshana.",
+      "path": "skills/kavach",
+      "source": "core",
+      "triggers": [
+        "auditing dependency/plugin versions, lockfiles, or GitHub Action SHAs",
+        "running Trivy, OSV-Scanner, Gitleaks, Semgrep, or SBOM checks",
+        "hardening auth, CORS, CSP, secrets, or auditing anveshana candidate skills"
+      ],
+      "consumes": [
+        "manifests, lockfiles, Dockerfiles, CI workflows, and source diffs",
+        "external candidate skills escalated by anveshana"
+      ],
+      "produces": [
+        "vulnerability, freshness, and secret scan verdict",
+        "pinned dependency updates, Renovate config, and CycloneDX/SPDX SBOM"
+      ],
+      "connects_to": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "samnvaya"
+      ],
+      "references": [
+        "references/dependency-version-audit.md",
+        "references/security-hardening.md"
+      ],
+      "sha256_of_skill_md": "4a54b80fc8d5d1e7445c6bc48fda061fe78070159e394da97b442cb6253886e6"
+    },
+    {
+      "name": "vega",
+      "stage": "09-performance",
+      "swarm_role": "performance-engineer",
+      "version": "1.0.0",
+      "description": "Performance engineering and measurable budget enforcement across web, APIs, databases, and mobile apps. Activate when diagnosing slow pages, LCP/INP/CLS regressions, JS bundle bloat, N+1 or unindexed queries, memory spikes, or slow mobile startup/frame times.",
+      "path": "skills/vega",
+      "source": "core",
+      "triggers": [
+        "LCP, INP, CLS, or JS bundle budget regressions",
+        "slow API endpoints, N+1 queries, or missing database indexes",
+        "mobile startup, jank, memory, or release-build size optimization"
+      ],
+      "consumes": [
+        "baseline traces, Lighthouse/profiling output, or EXPLAIN QUERY PLAN",
+        "hot paths from sarvocchata, nirmana, or sanrachana"
+      ],
+      "produces": [
+        "before/after benchmark measurements",
+        "budget-compliant optimizations verified with pariksha"
+      ],
+      "connects_to": [
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata"
+      ],
+      "references": [
+        "references/performance-budgets.md"
+      ],
+      "sha256_of_skill_md": "23f71e45f8379bcf2df877b1c1874f8969a95b0f6610ec81b2b350bade18c559"
+    },
+    {
+      "name": "shuddhi",
+      "stage": "10-refactor",
+      "swarm_role": "refactoring-specialist",
+      "version": "1.0.0",
+      "description": "Refactoring, simplification, dead-code removal, and code-hygiene specialist. Activate when cleaning technical debt, splitting oversized files, removing unused exports/dependencies, collapsing duplication after the third copy, or flattening deep nesting under a green test harness.",
+      "path": "skills/shuddhi",
+      "source": "core",
+      "triggers": [
+        "removing dead code, unused exports, or stale dependencies",
+        "flattening deep nesting or splitting oversized modules (>300 lines)",
+        "collapsing repeated logic while preserving exact existing behavior"
+      ],
+      "consumes": [
+        "existing source code with green pariksha test suite",
+        "complexity or duplication findings from reviews"
+      ],
+      "produces": [
+        "smaller, cleaner, behavior-preserving diff",
+        "green pariksha verification and refreshed smriti hashmap"
+      ],
+      "connects_to": [
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "smriti",
+        "vega"
+      ],
+      "references": [
+        "references/simplification-playbook.md"
+      ],
+      "sha256_of_skill_md": "d482c59b55cc87eab1e8e9aa565d43810a7e3b231329f23d5d4edfb68323176e"
+    },
+    {
+      "name": "pravaha",
+      "stage": "11-deploy",
+      "swarm_role": "release-ops-engineer",
+      "version": "1.0.0",
+      "description": "End-to-end CI/CD, release automation, preview environments, observability, and one-command rollback engineering for solo operators. Activate when authoring GitHub Actions workflows, automating builds/deploys/migrations, configuring health checks and SLO alerts, or preparing production releases.",
+      "path": "skills/pravaha",
+      "source": "core",
+      "triggers": [
+        "creating or hardening CI/CD pipelines and release workflows",
+        "automating preview/staging/prod deployments and DB migrations",
+        "setting up health endpoints, structured logging, alerts, or rollbacks"
+      ],
+      "consumes": [
+        "green pariksha test suite and kavach security/SBOM clearance",
+        "build artifacts, migration scripts, and deployment config"
+      ],
+      "produces": [
+        "deterministic SHA-pinned CI/CD pipeline",
+        "verified deployment, smoke check results, and rollback runbook"
+      ],
+      "connects_to": [
+        "arambha",
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "vega"
+      ],
+      "references": [
+        "references/cicd-deployment-automation.md",
+        "references/observability-rollback.md"
+      ],
+      "sha256_of_skill_md": "9c35868fdb53994bc863cf25612390937f42e17778a044c599d9b937ec117722"
+    }
+  ],
+  "graph": {
+    "connects_to": {
+      "samnvaya": [
+        "anveshana",
+        "arambha",
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti",
+        "vega"
+      ],
+      "smriti": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "samnvaya",
+        "sanrachana",
+        "shuddhi"
+      ],
+      "anveshana": [
+        "arambha",
+        "kavach",
+        "samnvaya",
+        "smriti"
+      ],
+      "arambha": [
+        "anveshana",
+        "kavach",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "smriti"
+      ],
+      "sanrachana": [
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sarvocchata",
+        "smriti",
+        "vega"
+      ],
+      "nirmana": [
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti"
+      ],
+      "sarvocchata": [
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "vega"
+      ],
+      "pariksha": [
+        "kavach",
+        "nirmana",
+        "pravaha",
+        "samnvaya",
+        "sarvocchata",
+        "shuddhi",
+        "vega"
+      ],
+      "kavach": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "samnvaya"
+      ],
+      "vega": [
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata"
+      ],
+      "shuddhi": [
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "smriti",
+        "vega"
+      ],
+      "pravaha": [
+        "arambha",
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "vega"
+      ]
+    },
+    "connected_from": {
+      "samnvaya": [
+        "anveshana",
+        "arambha",
+        "kavach",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti",
+        "vega"
+      ],
+      "smriti": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "samnvaya",
+        "sanrachana",
+        "shuddhi"
+      ],
+      "anveshana": [
+        "arambha",
+        "kavach",
+        "samnvaya",
+        "smriti"
+      ],
+      "arambha": [
+        "anveshana",
+        "kavach",
+        "pravaha",
+        "samnvaya",
+        "smriti"
+      ],
+      "sanrachana": [
+        "arambha",
+        "nirmana",
+        "samnvaya",
+        "sarvocchata",
+        "shuddhi",
+        "smriti",
+        "vega"
+      ],
+      "nirmana": [
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "smriti",
+        "vega"
+      ],
+      "sarvocchata": [
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "sanrachana",
+        "vega"
+      ],
+      "pariksha": [
+        "kavach",
+        "nirmana",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi",
+        "vega"
+      ],
+      "kavach": [
+        "anveshana",
+        "arambha",
+        "nirmana",
+        "pariksha",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata"
+      ],
+      "vega": [
+        "pariksha",
+        "pravaha",
+        "samnvaya",
+        "sanrachana",
+        "sarvocchata",
+        "shuddhi"
+      ],
+      "shuddhi": [
+        "nirmana",
+        "pariksha",
+        "samnvaya",
+        "smriti"
+      ],
+      "pravaha": [
+        "arambha",
+        "kavach",
+        "pariksha",
+        "samnvaya",
+        "vega"
+      ]
+    },
+    "missing_links": []
+  }
+}
