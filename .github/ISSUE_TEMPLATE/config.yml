@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/hemilkaklotar/karya-skills/security/advisories/new
+    about: Report prompt-injection, secret exposure, XSS, or script security issues privately.
+  - name: Live Skill Explorer
+    url: https://hemilkaklotar.github.io/karya-skills/
+    about: Browse all 12 skills, dependencies, and references on GitHub Pages.

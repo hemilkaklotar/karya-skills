@@ -8,6 +8,9 @@
 ![Discovery: Autonomous Web Audit](https://img.shields.io/badge/discovery-autonomous_web_audit-7c3aed)
 ![Context: SHA-256 Repomap](https://img.shields.io/badge/context-sha--256_repomap-b45309)
 ![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)
+[![Live Explorer](https://img.shields.io/badge/GitHub_Pages-Live_Explorer-0f766e)](https://hemilkaklotar.github.io/karya-skills/)
+
+> **Interactive Explorer:** Browse all 12 skills, trace live handoff edges, read every `SKILL.md` and reference doc, and copy agent setup commands at **[hemilkaklotar.github.io/karya-skills](https://hemilkaklotar.github.io/karya-skills/)**.
 
 ---
 
@@ -93,6 +96,16 @@ Link (or copy on restricted Windows setups) the `skills/` folders via `sync_skil
 - **OpenCode**: `python3 scripts/sync_skills.py --link-to ~/.config/opencode/skills`
 
 See [AGENTS.md](AGENTS.md) for the cold-start protocol, [REGISTRY.md](REGISTRY.md) for the full I/O graph, and [STANDARDS.md](STANDARDS.md) for authoring and security rules.
+
+---
+
+## Contributing & Community
+
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** — Local setup, adding skills, Pages UI rules, and PR verification checklist.
+- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Contributor Covenant v2.1 community standards.
+- **[SECURITY.md](SECURITY.md)** — Private vulnerability reporting and built-in security safeguards.
+- **[SUPPORT.md](SUPPORT.md)** — Where to ask questions, file bugs, or propose new skills.
+- **[CHANGELOG.md](CHANGELOG.md)** — Release history following Keep a Changelog & SemVer.
 
 ---
 

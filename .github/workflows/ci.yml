@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Skills, Manifest & Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Check Python syntax
+        run: python3 -m py_compile scripts/build_repomap.py scripts/sync_skills.py scripts/validate_repo.py
+
+      - name: Verify repository standards, manifest parity, naming & security
+        run: python3 scripts/validate_repo.py
+
+      - name: Smoke test incremental repomap builder
+        run: |
+          python3 scripts/build_repomap.py
+          python3 scripts/build_repomap.py
+
+      - name: Verify Pages bundle assembly
+        run: |
+          mkdir -p _site_check
+          cp -r site/. _site_check/
+          cp skills-manifest.json _site_check/
+          cp -r skills _site_check/
+          test -f _site_check/index.html
+          test -f _site_check/skills-manifest.json
+          test -f _site_check/skills/samnvaya/SKILL.md
+          rm -rf _site_check

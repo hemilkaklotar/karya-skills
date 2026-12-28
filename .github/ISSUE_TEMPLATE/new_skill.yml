@@ -1,0 +1,47 @@
+name: New Skill Proposal
+description: Propose a new skill or major update aligned with STANDARDS.md.
+title: "[Skill]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: skill_name
+    attributes:
+      label: Proposed Skill Identifier
+      description: Lowercase ASCII matching `^[a-z]+(-[a-z]+)*$` (max 32 chars).
+      placeholder: "e.g., db-migrations"
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Lifecycle Stage & Swarm Role
+      placeholder: "e.g., 99-domain / database-migration-specialist"
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: Problem / Capability Gap
+      description: Why isn't this covered by existing skills in REGISTRY.md?
+    validations:
+      required: true
+  - type: textarea
+    id: triggers
+    attributes:
+      label: Concrete Triggers & Connections
+      description: List 3 activation triggers and which existing skills it connects_to.
+      placeholder: |
+        Triggers:
+        - ...
+        Connects to: samnvaya, pariksha, kavach
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Authoring Checks
+      options:
+        - label: I checked REGISTRY.md and confirmed this does not duplicate an existing skill.
+          required: true
+        - label: I will keep SKILL.md <= 160 lines and move deep rubrics to references/*.md.
+          required: true

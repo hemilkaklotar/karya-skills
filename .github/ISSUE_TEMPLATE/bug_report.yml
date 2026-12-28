@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a bug in a skill, automation script, manifest, or the GitHub Pages explorer.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! For security or prompt-injection vulnerabilities, please use a **private** Security Advisory instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Skill content (SKILL.md or references/*.md)
+        - scripts/build_repomap.py
+        - scripts/sync_skills.py
+        - scripts/validate_repo.py
+        - skills-manifest.json
+        - GitHub Pages UI (site/)
+        - CI / Workflows (.github/)
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Concise description of the bug and the skill/file involved.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `python3 scripts/validate_repo.py`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command Output / Logs
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g., Linux, Python 3.12, Firefox 135"
+    validations:
+      required: true
