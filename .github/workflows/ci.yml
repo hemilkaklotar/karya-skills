@@ -27,7 +27,7 @@ jobs:
           python-version: "3.13"
 
       - name: Check Python syntax
-        run: python3 -m py_compile scripts/build_repomap.py scripts/sync_skills.py scripts/validate_repo.py
+        run: python3 -m py_compile scripts/build_repomap.py scripts/sync_skills.py scripts/validate_repo.py scripts/build_pages.py
 
       - name: Verify repository standards, manifest parity, naming & security
         run: python3 scripts/validate_repo.py
@@ -37,13 +37,11 @@ jobs:
           python3 scripts/build_repomap.py
           python3 scripts/build_repomap.py
 
-      - name: Verify Pages bundle assembly
+      - name: Verify Pages bundle and discovery manifest assembly
         run: |
-          mkdir -p _site_check
-          cp -r site/. _site_check/
-          cp skills-manifest.json _site_check/
-          cp -r skills _site_check/
+          python3 scripts/build_pages.py --out _site_check
           test -f _site_check/index.html
           test -f _site_check/skills-manifest.json
           test -f _site_check/skills/samnvaya/SKILL.md
+          test -f _site_check/.well-known/agent-skills/index.json
           rm -rf _site_check

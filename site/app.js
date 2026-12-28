@@ -21,44 +21,42 @@
   };
 
   const AGENT_INSTALL = {
-    generic: {
+    all: {
+      code:
+        "# Install all 12 skills globally (zero prompts)\n" +
+        "npx skills add hemilkaklotar/karya-skills --all -g -y\n\n" +
+        "# Or preview all 12 skills without installing\n" +
+        "npx skills add hemilkaklotar/karya-skills --list",
+      note: "Works with skills.sh auto-detection across Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and OpenCode.",
+    },
+    claude: {
+      code: "npx skills add hemilkaklotar/karya-skills --all -g -a claude-code -y",
+      note: "Installs all 12 skills globally for Claude Code (~/.claude/skills/). Drop -g for project-local install.",
+    },
+    codex: {
+      code: "npx skills add hemilkaklotar/karya-skills --all -g -a codex -y",
+      note: "Installs all 12 skills globally for OpenAI Codex CLI.",
+    },
+    cursor: {
+      code: "npx skills add hemilkaklotar/karya-skills --all -a cursor -y",
+      note: "Installs all 12 skills into the current Cursor project.",
+    },
+    gemini: {
+      code: "npx skills add hemilkaklotar/karya-skills --all -g -a gemini-cli -y",
+      note: "Installs all 12 skills globally for Gemini CLI.",
+    },
+    opencode: {
+      code: "npx skills add hemilkaklotar/karya-skills --all -g -a opencode -y",
+      note: "Installs all 12 skills globally for OpenCode.",
+    },
+    python: {
       code:
         "git clone https://github.com/hemilkaklotar/karya-skills.git\n" +
         "cd karya-skills\n" +
         "python3 scripts/sync_skills.py --link-to ~/.agents/skills\n" +
         "python3 scripts/build_repomap.py\n" +
         "python3 scripts/validate_repo.py",
-      note: "Recommended for agentskills.io-compatible clients and Antigravity. Use `python` on Windows if `python3` is unmapped.",
-    },
-    claude: {
-      code:
-        "python3 scripts/sync_skills.py --link-to ~/.claude/skills\n" +
-        "python3 scripts/build_repomap.py",
-      note: "Links all 12 skills into Claude Code's global skill discovery directory (falls back to directory copy on restricted Windows).",
-    },
-    codex: {
-      code:
-        "python3 scripts/sync_skills.py --link-to ~/.codex/skills\n" +
-        "python3 scripts/build_repomap.py",
-      note: "Exposes every SKILL.md and reference guide to OpenAI Codex CLI.",
-    },
-    cursor: {
-      code:
-        "python3 scripts/sync_skills.py --link-to .cursor/skills\n" +
-        "python3 scripts/build_repomap.py",
-      note: "Links skills into the active workspace for Cursor discovery.",
-    },
-    gemini: {
-      code:
-        "python3 scripts/sync_skills.py --link-to ~/.gemini/skills\n" +
-        "python3 scripts/build_repomap.py",
-      note: "Links skills into Gemini CLI global skills storage.",
-    },
-    opencode: {
-      code:
-        "python3 scripts/sync_skills.py --link-to ~/.config/opencode/skills\n" +
-        "python3 scripts/build_repomap.py",
-      note: "Wires skills into OpenCode's configuration skills directory.",
+      note: "Zero-Node alternative using Python 3 standard library only (use `python` on Windows if `python3` is unmapped).",
     },
   };
 
@@ -99,6 +97,8 @@
     installCode: document.getElementById("install-code"),
     installNote: document.getElementById("install-note"),
     copyInstallBtn: document.getElementById("copy-install-btn"),
+    heroInstallCmd: document.getElementById("hero-install-cmd"),
+    copyHeroBtn: document.getElementById("copy-hero-btn"),
     drawer: document.getElementById("skill-drawer"),
     drawerStage: document.getElementById("drawer-stage"),
     drawerRole: document.getElementById("drawer-role"),
@@ -387,7 +387,7 @@
    * Install Tabs (Keyboard Arrow/Home/End Support)
    * ------------------------------------------------------------------------ */
   function selectAgentTab(agentId, focusTab) {
-    const info = AGENT_INSTALL[agentId] || AGENT_INSTALL.generic;
+    const info = AGENT_INSTALL[agentId] || AGENT_INSTALL.all;
     els.installCode.textContent = info.code;
     els.installNote.textContent = info.note;
     for (const tab of els.agentTabs) {
@@ -402,7 +402,12 @@
   }
 
   function initInstallTabs() {
-    selectAgentTab("generic", false);
+    selectAgentTab("all", false);
+    if (els.copyHeroBtn && els.heroInstallCmd) {
+      els.copyHeroBtn.addEventListener("click", () => {
+        copyText(els.heroInstallCmd.textContent || "", "skills.sh command copied");
+      });
+    }
     for (let i = 0; i < els.agentTabs.length; i += 1) {
       const tab = els.agentTabs[i];
       tab.addEventListener("click", () => selectAgentTab(tab.dataset.agent, false));
@@ -699,16 +704,22 @@
     addLinks("Called By", state.manifest.graph?.connected_from?.[skill.name] || []);
 
     const pathBlock = el("div", "overview-block");
-    pathBlock.append(el("h3", "", "Direct Link"));
-    const row = el("div", "code-box");
-    const pre = el("pre");
-    const cmd = `python3 scripts/sync_skills.py --link-to ~/.agents/skills`;
-    pre.append(el("code", "", cmd));
-    const copyBtn = el("button", "btn btn-secondary btn-sm", "Copy");
-    copyBtn.type = "button";
-    copyBtn.addEventListener("click", () => copyText(cmd, "Command copied"));
-    row.append(pre, copyBtn);
-    pathBlock.append(row);
+    pathBlock.append(el("h3", "", "Install via skills.sh"));
+    const addCmd = `npx skills add hemilkaklotar/karya-skills --skill ${skill.name} -g -y`;
+    const useCmd = `npx skills use hemilkaklotar/karya-skills@${skill.name}`;
+    for (const [cmd, toastLabel] of [
+      [addCmd, `Install command copied for ${skill.name}`],
+      [useCmd, `Instant-use command copied for ${skill.name}`],
+    ]) {
+      const row = el("div", "code-box");
+      const pre = el("pre");
+      pre.append(el("code", "", cmd));
+      const copyBtn = el("button", "btn btn-secondary btn-sm", "Copy");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", () => copyText(cmd, toastLabel));
+      row.append(pre, copyBtn);
+      pathBlock.append(row);
+    }
     els.drawerBody.append(pathBlock);
   }
 

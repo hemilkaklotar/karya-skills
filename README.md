@@ -8,9 +8,38 @@
 ![Discovery: Autonomous Web Audit](https://img.shields.io/badge/discovery-autonomous_web_audit-7c3aed)
 ![Context: SHA-256 Repomap](https://img.shields.io/badge/context-sha--256_repomap-b45309)
 ![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)
+[![skills.sh](https://img.shields.io/badge/skills.sh-npx_skills_add-0f172a)](#install-with-skillssh)
 [![Live Explorer](https://img.shields.io/badge/GitHub_Pages-Live_Explorer-0f766e)](https://hemilkaklotar.github.io/karya-skills/)
 
-> **Interactive Explorer:** Browse all 12 skills, trace live handoff edges, read every `SKILL.md` and reference doc, and copy agent setup commands at **[hemilkaklotar.github.io/karya-skills](https://hemilkaklotar.github.io/karya-skills/)**.
+> **Interactive Explorer:** Browse all 12 skills, trace live handoff edges, read every `SKILL.md` and reference doc, and copy one-click `skills.sh` install commands at **[hemilkaklotar.github.io/karya-skills](https://hemilkaklotar.github.io/karya-skills/)**.
+
+---
+
+## Install with skills.sh
+
+Install all 12 skills in one command via the open [`skills.sh`](https://skills.sh/) CLI (`npx skills`):
+
+```bash
+# Install all 12 skills globally (zero prompts)
+npx skills add hemilkaklotar/karya-skills --all -g -y
+
+# Install all 12 skills into the current project (.agents/skills/)
+npx skills add hemilkaklotar/karya-skills --all
+
+# Preview all 12 skills without installing
+npx skills add hemilkaklotar/karya-skills --list
+
+# Install a single skill
+npx skills add hemilkaklotar/karya-skills --skill sarvocchata
+
+# Target specific coding agents
+npx skills add hemilkaklotar/karya-skills --all -a claude-code cursor codex gemini-cli opencode antigravity
+
+# Try a skill instantly without installing
+npx skills use hemilkaklotar/karya-skills@sarvocchata
+```
+
+This repository also publishes an `agentskills.io` v0.2.0 discovery manifest at `https://hemilkaklotar.github.io/karya-skills/.well-known/agent-skills/index.json` with SHA-256 digests.
 
 ---
 
@@ -67,9 +96,9 @@ flowchart LR
 
 ---
 
-## Quick Start (3 Commands)
+## Quick Start (Offline / Zero-Node Alternative)
 
-All automation scripts require **Python 3 standard library only** (use `python` on Windows if `python3` is unavailable):
+All repository automation scripts require **Python 3 standard library only** (use `python` on Windows if `python3` is unavailable):
 
 ```bash
 # 1. Discover, wire into skills-manifest.json, and link into your agent folder
@@ -86,14 +115,16 @@ python3 scripts/validate_repo.py
 
 ## Agent Compatibility
 
-Link (or copy on restricted Windows setups) the `skills/` folders via `sync_skills.py --link-to <path>`:
+Use `npx skills add hemilkaklotar/karya-skills --all -g -a <agent>` (recommended) or link locally via `sync_skills.py --link-to <path>`:
 
-- **Generic / `agentskills.io` & Antigravity**: `python3 scripts/sync_skills.py --link-to ~/.agents/skills`
-- **Claude Code**: `python3 scripts/sync_skills.py --link-to ~/.claude/skills`
-- **OpenAI Codex CLI**: `python3 scripts/sync_skills.py --link-to ~/.codex/skills`
-- **Cursor**: `python3 scripts/sync_skills.py --link-to .cursor/skills`
-- **Gemini CLI**: `python3 scripts/sync_skills.py --link-to ~/.gemini/skills`
-- **OpenCode**: `python3 scripts/sync_skills.py --link-to ~/.config/opencode/skills`
+| Agent | `skills.sh` One-Liner | Local Python Link Path |
+| --- | --- | --- |
+| **Antigravity / Generic** | `npx skills add hemilkaklotar/karya-skills --all -g -a antigravity` | `python3 scripts/sync_skills.py --link-to ~/.agents/skills` |
+| **Claude Code** | `npx skills add hemilkaklotar/karya-skills --all -g -a claude-code` | `python3 scripts/sync_skills.py --link-to ~/.claude/skills` |
+| **OpenAI Codex CLI** | `npx skills add hemilkaklotar/karya-skills --all -g -a codex` | `python3 scripts/sync_skills.py --link-to ~/.codex/skills` |
+| **Cursor** | `npx skills add hemilkaklotar/karya-skills --all -a cursor` | `python3 scripts/sync_skills.py --link-to .cursor/skills` |
+| **Gemini CLI** | `npx skills add hemilkaklotar/karya-skills --all -g -a gemini-cli` | `python3 scripts/sync_skills.py --link-to ~/.gemini/skills` |
+| **OpenCode** | `npx skills add hemilkaklotar/karya-skills --all -g -a opencode` | `python3 scripts/sync_skills.py --link-to ~/.config/opencode/skills` |
 
 See [AGENTS.md](AGENTS.md) for the cold-start protocol, [REGISTRY.md](REGISTRY.md) for the full I/O graph, and [STANDARDS.md](STANDARDS.md) for authoring and security rules.
 

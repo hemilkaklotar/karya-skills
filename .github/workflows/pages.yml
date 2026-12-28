@@ -25,14 +25,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Build static Pages bundle
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          cp -r site/. _site/
-          cp skills-manifest.json _site/
-          cp -r skills _site/
-          touch _site/.nojekyll
+      - name: Set up Python 3
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Build static Pages bundle and discovery index
+        run: python3 scripts/build_pages.py --out _site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

@@ -94,6 +94,12 @@
             </a>
           </div>
 
+          <div class="hero-install" aria-label="One-line install command">
+            <span class="hero-install-label">skills.sh</span>
+            <code id="hero-install-cmd">npx skills add hemilkaklotar/karya-skills --all -g -y</code>
+            <button id="copy-hero-btn" class="btn btn-secondary btn-sm" type="button">Copy</button>
+          </div>
+
           <dl class="metrics-bar" aria-label="Repository summary">
             <div class="metric">
               <dt>Skills</dt>
@@ -205,22 +211,23 @@
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>Quick Start &amp; Agent Setup</h2>
-              <p class="section-sub">Zero third-party dependencies — Python 3 standard library only.</p>
+              <h2>Install via skills.sh</h2>
+              <p class="section-sub">One-line install via <code>npx skills</code> across major coding agents, or zero-Node Python symlinks.</p>
             </div>
           </div>
 
           <div class="install-card">
-            <div id="agent-tabs" class="tablist" role="tablist" aria-label="AI coding agent target">
-              <button class="tab-btn" role="tab" type="button" id="tab-generic" aria-selected="true" aria-controls="panel-install" data-agent="generic">Generic / Antigravity</button>
+            <div id="agent-tabs" class="tablist" role="tablist" aria-label="Install target">
+              <button class="tab-btn" role="tab" type="button" id="tab-all" aria-selected="true" aria-controls="panel-install" data-agent="all">All Agents</button>
               <button class="tab-btn" role="tab" type="button" id="tab-claude" aria-selected="false" aria-controls="panel-install" data-agent="claude" tabindex="-1">Claude Code</button>
               <button class="tab-btn" role="tab" type="button" id="tab-codex" aria-selected="false" aria-controls="panel-install" data-agent="codex" tabindex="-1">Codex CLI</button>
               <button class="tab-btn" role="tab" type="button" id="tab-cursor" aria-selected="false" aria-controls="panel-install" data-agent="cursor" tabindex="-1">Cursor</button>
               <button class="tab-btn" role="tab" type="button" id="tab-gemini" aria-selected="false" aria-controls="panel-install" data-agent="gemini" tabindex="-1">Gemini CLI</button>
               <button class="tab-btn" role="tab" type="button" id="tab-opencode" aria-selected="false" aria-controls="panel-install" data-agent="opencode" tabindex="-1">OpenCode</button>
+              <button class="tab-btn" role="tab" type="button" id="tab-python" aria-selected="false" aria-controls="panel-install" data-agent="python" tabindex="-1">Local Python</button>
             </div>
 
-            <div id="panel-install" class="install-panel" role="tabpanel" aria-labelledby="tab-generic">
+            <div id="panel-install" class="install-panel" role="tabpanel" aria-labelledby="tab-all">
               <div class="code-box">
                 <pre><code id="install-code"></code></pre>
                 <button id="copy-install-btn" class="btn btn-secondary btn-sm" type="button">Copy</button>

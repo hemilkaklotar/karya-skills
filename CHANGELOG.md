@@ -6,6 +6,8 @@ This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 ## [Unreleased]
 
 ### Added
+- `skills.sh` (`npx skills`) one-line install UX across `README.md`, hero install bar, per-agent tabs, and per-skill drawer (`--skill <name>` and `npx skills use`).
+- `scripts/build_pages.py` generating the static Pages bundle plus `/.well-known/agent-skills/index.json` (v0.2.0 discovery schema with `sha256:` digests).
 - Open-source community documentation: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, and `CHANGELOG.md`.
 - Structured `.github/ISSUE_TEMPLATE/` YAML forms (`bug_report.yml`, `new_skill.yml`, `config.yml`) and `.github/PULL_REQUEST_TEMPLATE.md`.
 - Interactive, build-free GitHub Pages explorer under `site/` featuring live search, stage filters, dependency graph, skill detail drawer, copyable agent install commands, dark/light theme tokens, WCAG 2.2 AA accessibility, and safe in-page Markdown reader for every `SKILL.md` and `references/*.md`.
