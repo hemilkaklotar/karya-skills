@@ -7,6 +7,7 @@
 ![Scripts: Zero-Dep Python 3](https://img.shields.io/badge/scripts-zero--dep_python_3-334155)
 ![Discovery: Autonomous Web Audit](https://img.shields.io/badge/discovery-autonomous_web_audit-7c3aed)
 ![Context: SHA-256 Repomap](https://img.shields.io/badge/context-sha--256_repomap-b45309)
+![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)
 
 ---
 
@@ -92,3 +93,9 @@ Link (or copy on restricted Windows setups) the `skills/` folders via `sync_skil
 - **OpenCode**: `python3 scripts/sync_skills.py --link-to ~/.config/opencode/skills`
 
 See [AGENTS.md](AGENTS.md) for the cold-start protocol, [REGISTRY.md](REGISTRY.md) for the full I/O graph, and [STANDARDS.md](STANDARDS.md) for authoring and security rules.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). All 12 bundled skills also declare `license: MIT` in their `SKILL.md` frontmatter.
