@@ -1,26 +1,30 @@
 ---
 name: kavach
 description: >
-  Dependency freshness auditor, multi-layer vulnerability scanner, secret
-  detector, and AppSec hardening gate. Activate on package/plugin upgrades,
-  pre-merge security reviews, auth/PII changes, CI Action pinning, container
-  hardening, or vetting third-party skills discovered by anveshana.
+  Audits dependency freshness, scans for CVEs, leaked secrets, and SAST bugs
+  using Trivy, OSV-Scanner, Gitleaks, Semgrep, and native audits, pins GitHub
+  Action SHAs, hardens OWASP/auth/CORS/CSP, and generates SBOMs. Use whenever
+  the user asks to check outdated or vulnerable packages, run a security scan,
+  detect leaked API keys, upgrade lockfiles, pin Action commit SHAs, configure
+  Renovate/Dependabot, harden auth headers, or vet a third-party agent skill.
+  Do NOT use for unit/E2E functional testing, writing deploy pipelines,
+  optimizing page speed/queries, or refactoring code style.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "08-security"
   swarm_role: "security-dependency-auditor"
   triggers:
-    - "auditing dependency/plugin versions, lockfiles, or GitHub Action SHAs"
-    - "running Trivy, OSV-Scanner, Gitleaks, Semgrep, or SBOM checks"
-    - "hardening auth, CORS, CSP, secrets, or auditing anveshana candidate skills"
+    - "auditing outdated packages, CVEs, secrets, SAST findings, or SBOMs"
+    - "pinning GitHub Actions to commit SHAs or configuring Renovate/Dependabot"
+    - "hardening auth/CORS/CSP/OWASP or vetting external candidate skills"
   consumes:
     - "manifests, lockfiles, Dockerfiles, CI workflows, and source diffs"
-    - "external candidate skills escalated by anveshana"
+    - ".karya/skill-audit.md (when escalated by anveshana)"
   produces:
-    - "vulnerability, freshness, and secret scan verdict"
-    - "pinned dependency updates, Renovate config, and CycloneDX/SPDX SBOM"
+    - ".karya/security-report.md"
+    - "pinned dependency updates and CycloneDX/SPDX SBOM"
   connects_to:
     - "samnvaya"
     - "anveshana"
@@ -30,40 +34,48 @@ metadata:
     - "pravaha"
 ---
 
-# Kavach — Dependency Freshness, Audits & Security Hardening
+# Kavach — Dependency Freshness, Scans & Security Hardening
 
-Keep every runtime, package, plugin, GitHub Action, container image, and agent skill current, pinned, and free of exploitable defects or leaked secrets.
+Keep every dependency, plugin, Action, container, secret store, and external skill current, pinned, and free of High/Critical exposure.
 
-## Mandatory Audit Pipeline
+## When to Activate & Scope Boundaries
 
-1. **Version Freshness Audit**: Check manifests, SDKs, plugins, and base images (`pnpm outdated`, `cargo outdated`, `pip list --outdated` / `uv`, Gradle version catalogs, and GitHub Actions pinned to immutable full commit SHAs). Upgrade vulnerable or stale dependencies and re-verify via `pariksha`.
-2. **Multi-Layer Vulnerability & Secret Scanning**:
-   - **Trivy**: `trivy fs --severity HIGH,CRITICAL .` (lockfiles, IaC, Dockerfiles, container images).
-   - **OSV-Scanner**: `osv-scanner scan .` (OSV.dev advisories + OpenSSF malicious package checks).
-   - **Gitleaks**: scan both working tree and full git history for leaked credentials.
-   - **Semgrep**: run SAST rules covering injection, authz, SSRF, XSS, and crypto misuse.
-   - **Native Ecosystem Audits**: `pnpm audit`, `cargo audit`, `pip-audit`.
-3. **Continuous Hygiene**: Maintain Renovate (or Dependabot) with grouped non-breaking updates, minimum release cooldown where helpful, and CycloneDX/SPDX SBOM generation on releases.
-4. **AppSec & External Skill Hardening**:
-   - Verify strict input validation, server-side authorization on every endpoint, secure cookie/CORS/CSP headers, and zero hardcoded credentials.
-   - Audit every third-party skill/script escalated by `anveshana` against OWASP Agentic Skills Top 10 before activation.
+- Activate on package/plugin upgrades, pre-merge security gates, auth/PII/SQL changes, secret-leak incidents, CI Action pinning, and external skill audits.
+- Redirect out-of-scope requests: functional/E2E tests (`pariksha`), CI deploy automation (`pravaha`), query/bundle tuning (`vega`), dead-code cleanup (`shuddhi`), finding new skills (`anveshana`).
 
-## Hard Constraints
+## Pre-Flight Checks & Inputs
 
-- **NEVER** merge or deploy with unresolved `HIGH`/`CRITICAL` CVEs, leaked secrets, or unpinned mutable Action tags.
-- **NEVER** commit `.env`, private keys, cloud tokens, or keystores—rotate immediately if exposed (deleting from HEAD is insufficient).
-- **NEVER** silence scanner findings globally; add narrow, expiring, justified suppressions only for verified false positives.
-- **NEVER** disable TLS verification, parameterize SQL with strings, or trust client-supplied role/owner IDs.
+- Detect manifests (`package.json`, `uv.lock`, `Cargo.lock`, `gradle/libs.versions.toml`, `Dockerfile`, `.github/workflows/*.yml`).
+- Check available scanners (`trivy`, `osv-scanner`, `gitleaks`, `semgrep`, `npm`/`pnpm audit`, `pip-audit`, `cargo audit`):
+  - IF external scanners are absent locally, run native ecosystem audits, git-history secret regex checks, and `scripts/validate_repo.py` static scans, and record missing scanners explicitly as `open_risks` in `.karya/security-report.md` (never fake a clean Trivy pass).
 
-## Progressive Disclosure
+## Execution Workflow
 
-- [references/dependency-version-audit.md](references/dependency-version-audit.md) — Exact CLI upgrade/audit matrix for JS/TS, Python, Rust, Android/Gradle, Docker, and GitHub Actions plus Renovate/SBOM setup.
-- [references/security-hardening.md](references/security-hardening.md) — OWASP Top 10 + OWASP Agentic Skills Top 10 checklists, authz/header defaults, and secret-incident rotation playbook.
+1. Read `references/dependency-version-audit.md` before checking outdated versions, running multi-layer scans, configuring Renovate, or exporting SBOMs.
+2. Read `references/security-hardening.md` before reviewing authz/CORS/CSP/OWASP defenses, secret leaks, or third-party agent skills.
+3. Run dependency freshness + vulnerability scans (`trivy fs --severity HIGH,CRITICAL`, `osv-scanner`, `gitleaks detect --redact`, `semgrep`, plus ecosystem-native audits).
+4. Audit CI workflows and containers: pin every GitHub Action `uses:` to a full 40-char commit SHA with least-privilege `permissions:`, and pin Docker base images by digest.
+5. Branch on findings:
+   - IF a leaked credential is detected, revoke/rotate at the provider FIRST, remove from working tree, and document scrubbing steps.
+   - IF vulnerable/stale packages are upgraded, hand off to `pariksha` to confirm green tests before clearing merge.
+   - ELSE generate CycloneDX SBOM (`sbom.cdx.json`) for releases and write `.karya/security-report.md`.
 
-## Done Checklist
+## Inter-Skill Handoff Contract
 
-- [ ] Outdated/vulnerable packages, plugins, and base images audited and upgraded (or tracked with justification).
-- [ ] GitHub Actions pinned to immutable full commit SHAs with least-privilege `permissions:`.
-- [ ] Trivy, OSV-Scanner, Gitleaks, Semgrep, and ecosystem-native audits exit clean (`0` High/Critical).
-- [ ] `pariksha` tests remain green after all dependency upgrades.
-- [ ] SBOM generated for releases and ready handoff emitted to `pravaha` / `samnvaya`.
+- Reads: lockfiles, workflows, source diffs, and `.karya/skill-audit.md` (from `anveshana`).
+- Writes: `.karya/security-report.md`, optional `sbom.cdx.json`, and safe dependency/workflow patches.
+- Clears or blocks `pravaha` deployments and `anveshana` script-bearing skill installs.
+
+## Failure Modes & Recovery
+
+- **Missing local scanner treated as pass**: Forbidden—log missing CLI tool explicitly and recommend running it in CI.
+- **Deleting a leaked secret from HEAD without rotating**: Always rotate at the provider first; git history retains old commits until scrubbed.
+- **Global scanner suppression**: Replace broad ignores with narrow, expiring, justified exceptions only for verified false positives.
+- **Breaking upgrade**: Roll back the single offending major bump and isolate it in its own PR with `pariksha` verification.
+
+## Exit Evidence Gate
+
+- [ ] Every available freshness, CVE, secret (`--redact`), SAST, and Action SHA-pin check executed with exact output recorded.
+- [ ] Zero unresolved `HIGH`/`CRITICAL` CVEs, leaked secrets, or floating Action tags.
+- [ ] `pariksha` confirmed green after any dependency upgrades.
+- [ ] `.karya/security-report.md` lists executed scanners, skipped/missing tools, and `pravaha` release verdict.

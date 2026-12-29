@@ -1,26 +1,30 @@
 ---
 name: pariksha
 description: >
-  End-to-end automated QA and TDD verification gate powered by modern 2026
-  testing tools: Vitest, Pytest, cargo test, Playwright, @playwright/mcp,
-  Agent Browser, Stagehand, Maestro, and @axe-core/playwright. Activate before
-  and after feature edits, UI flows, bug fixes, refactors, or release gates.
+  Writes and runs automated unit, integration, contract, E2E, browser-agent,
+  mobile, and accessibility tests using Vitest, Pytest, cargo test, Playwright,
+  @playwright/mcp, Agent Browser, Stagehand, Maestro, and @axe-core/playwright.
+  Use whenever the user asks to write tests, run TDD, verify UI flows in a
+  browser, run axe-core accessibility checks, test mobile screens, reproduce a
+  bug with a failing test, or fix flaky tests. Do NOT use for implementing
+  feature business logic, redesigning visual CSS layouts, scanning packages for
+  CVEs or secrets, or optimizing database indexes.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "07-verify"
   swarm_role: "qa-testing-specialist"
   triggers:
-    - "writing failing TDD test contracts before implementation"
-    - "running web E2E, browser agent, accessibility, or mobile flow tests"
-    - "verifying bug fixes, refactors, or pre-release smoke gates"
+    - "writing failing TDD test contracts or fixing flaky tests"
+    - "running Vitest, Pytest, cargo test, Playwright, Maestro, or axe-core"
+    - "verifying interactive web or mobile UI flows before merge or deploy"
   consumes:
-    - "acceptance criteria and contracts from sanrachana"
-    - "code/UI changes from nirmana, sarvocchata, or shuddhi"
+    - ".karya/architecture.md, .karya/impl-notes.md, or .karya/ui-spec.md"
+    - "running local preview or staging URL"
   produces:
-    - "deterministic passing unit, API, E2E, mobile, and axe-core test suites"
-    - "failure traces, accessibility reports, and release gate verdict"
+    - "passing automated test suites and failure traces"
+    - ".karya/qa-report.md"
   connects_to:
     - "samnvaya"
     - "nirmana"
@@ -31,40 +35,48 @@ metadata:
     - "pravaha"
 ---
 
-# Pariksha — Modern TDD, Browser & App Agent Testing
+# Pariksha — Automated QA, TDD & Browser/Agent Testing
 
-Enforce zero-regression confidence through strict Red-Green-Refactor TDD and AI-native browser/mobile verification.
+Guarantee zero regressions via Red-Green-Refactor TDD, deterministic unit/API runners, and AI-native browser/mobile verification.
 
-## Core Testing Rules
+## When to Activate & Scope Boundaries
 
-1. **Red-Green-Refactor TDD**: For domain logic, APIs, and bug fixes, write a failing deterministic test FIRST (Red), hand to `nirmana` / `sarvocchata` for minimal fix (Green), then verify cleanliness after refactor.
-2. **Modern 2026 Web & Agent Testing Stack**:
-   - **Playwright + Playwright MCP (`@playwright/mcp`)**: Default for web E2E flows and live accessibility-tree snapshot inspection (role/label assertions, zero brittle CSS selectors).
-   - **Agent Browser** (CLI-first browser control) or **Stagehand** (hybrid code + natural-language resilient selectors) for exploratory, multi-step, or layout-shifting agentic web journeys.
-   - **`@axe-core/playwright`**: Mandatory automated WCAG 2.2 AA gate on every critical route and interactive overlay state.
-3. **Unit, API & Mobile Runners**: Use **Vitest** (JS/TS), **Pytest** (Python), **`cargo test`** / `nextest` (Rust), and **Maestro** (declarative YAML UI flows for Android/iOS).
-4. **Zero Flake Discipline**:
-   - **NEVER** use arbitrary `sleep()` / fixed timeouts—use deterministic auto-waits, web-first assertions, and explicit network/state readiness checks.
-   - Isolate test data per test (unique IDs, transactional rollback, fresh DB/fixture).
-   - Capture Playwright traces, screenshots, and console errors automatically on failure.
+- Activate before feature/bug edits (failing Red test), after `nirmana`/`sarvocchata`/`shuddhi` waves, and during pre-release smoke gates.
+- Redirect out-of-scope requests: feature implementation (`nirmana`), visual redesign (`sarvocchata`), CVE/secret scans (`kavach`), perf/query tuning (`vega`), deployment scripts (`pravaha`).
 
-## Hard Constraints
+## Pre-Flight Checks & Inputs
 
-- **NEVER** delete, skip (`.skip`), or loosen assertions simply to make CI green.
-- **NEVER** test internal private implementation details when public contracts/roles express behavior.
-- **NEVER** claim UI verification passed without actually exercising interactive states (`loading`, `empty`, `error`, keyboard `Escape`/focus return, and mobile viewport).
-- **NEVER** run destructive test suites against production data or credentials.
+- Read `.karya/architecture.md`, `.karya/impl-notes.md`, or `.karya/ui-spec.md` to list acceptance criteria, keyboard maps, and target viewports.
+- Detect installed runners (`vitest`, `pytest`, `cargo test`, `playwright`, `@playwright/mcp`, `agent-browser`, `stagehand`, `maestro`, `@axe-core/playwright`):
+  - IF `@playwright/mcp` or Playwright is unavailable, fall back to Agent Browser CLI, built-in browser inspection, or deterministic HTTP/DOM assertions and record the exact gap in `.karya/qa-report.md`.
+  - Confirm tests target local/ephemeral fixtures—never production data.
 
-## Progressive Disclosure
+## Execution Workflow
 
-- [references/browser-agent-testing.md](references/browser-agent-testing.md) — Setup and patterns for Playwright, `@playwright/mcp`, Agent Browser, Stagehand, Maestro, and `@axe-core/playwright`.
-- [references/tdd-test-pyramid.md](references/tdd-test-pyramid.md) — Red-Green-Refactor loop, contract/integration ratios, visual/a11y assertions, and flake-elimination checklist.
+1. Read `references/tdd-test-pyramid.md` before designing unit, integration, contract, or flake-elimination suites.
+2. Read `references/browser-agent-testing.md` before running Playwright, `@playwright/mcp`, Agent Browser, Stagehand, Maestro, or `@axe-core/playwright`.
+3. Choose the execution path:
+   - IF starting a new feature or bug fix, write the smallest failing test reproducing the exact requirement (**Red**) and verify it fails for the expected reason before handing to `nirmana`/`sarvocchata`.
+   - ELSE execute existing + new suites covering happy path, empty state, validation error, auth boundary, keyboard nav (`Escape`/focus return), desktop + mobile viewports, and `prefers-reduced-motion`.
+4. Eliminate flakes: replace every `sleep()` / `waitForTimeout()` with web-first assertions or explicit readiness waits; isolate DB fixtures per test; retain trace/screenshot on failure.
+5. Write `.karya/qa-report.md` with exact commands, pass/fail counts, axe-core summary, and remaining untested gaps.
 
-## Done Checklist
+## Inter-Skill Handoff Contract
 
-- [ ] New behavior/bug fixes reproduced by failing test first (Red) before turning Green.
-- [ ] Unit/API runner (`vitest` / `pytest` / `cargo test`) passes with zero skipped critical cases.
-- [ ] Web UI flows verified via Playwright / `@playwright/mcp` (and Agent Browser/Stagehand where exploratory).
-- [ ] Mobile UI flows verified via Maestro (when mobile code changed).
-- [ ] `@axe-core/playwright` reports zero serious/critical WCAG 2.2 AA violations.
-- [ ] Zero arbitrary `sleep()` calls; ready handoff emitted to `kavach` and `pravaha` / `samnvaya`.
+- Reads: `.karya/architecture.md`, `.karya/impl-notes.md`, `.karya/ui-spec.md`, and running preview URLs.
+- Writes: test files under test directories and `.karya/qa-report.md`.
+- Hands off failing Red tests to `nirmana`/`sarvocchata`, or green verification verdicts to `kavach`, `pravaha`, and `samnvaya`.
+
+## Failure Modes & Recovery
+
+- **Skipped or weakened assertions to turn CI green**: Forbidden—restore strict assertions and fix root cause or route blocker back to owning skill.
+- **Brittle CSS/XPath selector failures**: Switch to semantic `getByRole`, `getByLabel`, `getByText`, or Maestro `id` / accessible text.
+- **Flaky timing failures**: Inject fake clocks, stub external HTTP boundaries, and replace fixed sleeps with deterministic auto-waits.
+- **Missing browser runtime**: Record unavailable tool clearly in `.karya/qa-report.md`; never claim browser checks passed without running them.
+
+## Exit Evidence Gate
+
+- [ ] Exact test commands executed with exit code `0` and zero skipped critical cases.
+- [ ] New features/bug fixes verified Red-then-Green with zero arbitrary `sleep()` waits.
+- [ ] Web UI verified via Playwright / `@playwright/mcp` (and `@axe-core/playwright` with 0 critical/serious violations) when UI changed.
+- [ ] `.karya/qa-report.md` written and handoff emitted to `kavach` / `pravaha`.

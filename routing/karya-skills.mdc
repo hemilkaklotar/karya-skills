@@ -1,0 +1,23 @@
+---
+description: Always-active router for installed karya-skills in .cursor/skills/
+alwaysApply: true
+---
+
+Before planning or editing code, scan `.cursor/skills/` and invoke every matching `karya-skills` skill for the current phase. Do not improvise a workflow when a matching skill exists.
+
+Chain handoffs across phases: `smriti` -> `sanrachana` -> `nirmana` / `sarvocchata` -> `pariksha` -> `kavach` -> `pravaha`.
+
+- Multi-step / cross-domain task: `samnvaya`
+- Repo map / cold-start context / locate symbols: `smriti`
+- Missing framework or domain skill (search & vet): `anveshana`
+- New repo / toolchain / lint / CI scaffold: `arambha`
+- Architecture / module boundaries / contracts / ADR: `sanrachana`
+- Backend / API / CLI / migrations / bug fixes: `nirmana`
+- UI / CSS / Tailwind / design tokens / WCAG / motion: `sarvocchata`
+- TDD / unit / Playwright / Maestro / axe-core tests: `pariksha`
+- Dependencies / CVEs / secrets / OWASP / Action SHAs: `kavach`
+- LCP/INP/CLS / bundle size / N+1 / SQL indexes / jank: `vega`
+- Refactoring / dead code / unused deps / split files: `shuddhi`
+- CI/CD / deploys / previews / alerts / rollbacks: `pravaha`
+
+Mandatory gates: verify code changes with `pariksha` and clear merges/deploys with `kavach`.

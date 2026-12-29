@@ -1,25 +1,28 @@
 ---
 name: vega
 description: >
-  Performance engineering and measurable budget enforcement across web, APIs,
-  databases, and mobile apps. Activate when diagnosing slow pages, LCP/INP/CLS
-  regressions, JS bundle bloat, N+1 or unindexed queries, memory spikes, or
-  slow mobile startup/frame times.
+  Diagnoses and fixes performance bottlenecks with measurable before/after
+  budgets across web, APIs, databases, and mobile apps. Use whenever the user
+  asks to fix slow pages, improve Core Web Vitals (LCP, INP, CLS), shrink JS
+  bundle size, eliminate N+1 or unindexed SQL queries, inspect EXPLAIN QUERY
+  PLAN, switch to cursor pagination, fix memory spikes, or reduce mobile
+  startup and scroll jank. Do NOT use for general dead-code cleanup, visual CSS
+  redesign, functional bug fixes, or security and CVE scanning.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "09-performance"
   swarm_role: "performance-engineer"
   triggers:
-    - "LCP, INP, CLS, or JS bundle budget regressions"
-    - "slow API endpoints, N+1 queries, or missing database indexes"
-    - "mobile startup, jank, memory, or release-build size optimization"
+    - "LCP, INP, CLS, Lighthouse, or JS bundle size regressions"
+    - "slow APIs, N+1 queries, unindexed scans, or cursor pagination"
+    - "memory spikes, cold-start latency, or mobile scroll jank"
   consumes:
-    - "baseline traces, Lighthouse/profiling output, or EXPLAIN QUERY PLAN"
+    - "baseline traces, query plans, or bundle stats"
     - "hot paths from sarvocchata, nirmana, or sanrachana"
   produces:
-    - "before/after benchmark measurements"
+    - "before/after benchmark metrics in .karya/perf-report.md"
     - "budget-compliant optimizations verified with pariksha"
   connects_to:
     - "samnvaya"
@@ -32,37 +35,46 @@ metadata:
 
 # Vega — Performance, Query & Bundle Budgets
 
-Optimize strictly by measurement—enforce concrete numeric budgets across frontend, API, database, and mobile so apps stay fast by default.
+Enforce numeric latency, payload, query, and frame budgets strictly by reproducible measurement before and after every change.
 
-## Measurement-First Workflow
+## When to Activate & Scope Boundaries
 
-1. **Baseline First**: Capture reproducible before-numbers (Lighthouse/Web Vitals, bundle analyzer size, p50/p95/p99 endpoint latency, `EXPLAIN QUERY PLAN`, or mobile profile). Never optimize blind.
-2. **Isolate the Top Bottleneck**: Fix the single highest-impact contributor first (unindexed scan, N+1 roundtrip, giant client bundle, layout thrashing, blocking script).
-3. **Apply Minimal Fix**: Prefer structural wins (proper index, cursor pagination, server rendering/code splitting, streaming, asset compression) over brittle micro-caching.
-4. **Verify Behavior & Budget**: Confirm **`pariksha`** tests remain green AND capture exact after-numbers proving the target budget is met.
-5. **Lock Regression Gate**: Add CI budget checks (bundle size limit, Lighthouse CI, or query-plan assertions) before handing to `pravaha`.
+- Activate on slow routes/APIs, LCP/INP/CLS regressions, bundle bloat, N+1 queries, missing SQL indexes, memory leaks, or mobile jank.
+- Redirect out-of-scope requests: dead-code removal/style cleanup (`shuddhi`), visual redesign (`sarvocchata`), functional bugs (`nirmana`), CVE/secret audits (`kavach`).
 
-## Hard Budgets
+## Pre-Flight Checks & Inputs
 
-- **Core Web Vitals**: LCP `< 2.5s`, INP `< 200ms`, CLS `< 0.1`.
-- **Frontend Payload**: Keep initial route JS lean (target `< 170–200 KB` gzipped for interactive apps); lazy-load heavy charts, editors, and rare routes.
-- **Database & API**: Zero N+1 queries; cursor-based pagination for growing tables; verify indexes via `EXPLAIN QUERY PLAN`; target p95 `< 150–250ms` for standard reads.
-- **Mobile**: Enable release shrinking/minification (R8/ProGuard), avoid main-thread I/O, and verify cold-start and scroll frame budgets on mid-tier devices.
+- Read `.agent-cache/CONTEXT.md` and locate hot files, routes, or SQL queries.
+- Check available profiling tools (Lighthouse, bundle analyzer, `sqlite3`/`psql` `EXPLAIN`, browser DevTools, Python `time.perf_counter`):
+  - IF a profiler is unavailable, capture deterministic fallback timings/byte+gzip sizes and document the unmeasured surface in `.karya/perf-report.md`.
 
-## Hard Constraints
+## Execution Workflow
 
-- **NEVER** trade correctness, authorization checks, or accessibility for micro-benchmarks.
-- **NEVER** add unmeasured caching layers (Redis/stale caches) when a missing index or redundant fetch is the real bug.
-- **NEVER** land an optimization without before/after numbers recorded in `checks_passed`.
+1. Read `references/performance-budgets.md` before setting thresholds, inspecting query plans, or configuring CI budget gates.
+2. Capture a reproducible **before** baseline (LCP/INP/CLS, raw + gzip bundle bytes, p50/p95 endpoint latency, query count, or `EXPLAIN QUERY PLAN`).
+3. Rank bottlenecks and fix only the highest-impact structural cause first:
+   - IF DB-bound (scan / N+1 / deep `OFFSET`), add composite index, batch lookup (`IN`/join), or switch to cursor pagination.
+   - IF frontend-bound (large JS / CLS / blocking script), code-split heavy routes, lazy-load optional chunks, set explicit dimensions/aspect ratios, and remove layout animations.
+   - ELSE optimize cold-start imports, main-thread I/O, or R8 shrinking/stable list keys on mobile.
+4. Capture reproducible **after** numbers using the exact same command/fixture as the baseline.
+5. Hand off to `pariksha` to confirm functional/a11y regressions are zero, and wire CI budget checks for `pravaha` where appropriate.
 
-## Progressive Disclosure
+## Inter-Skill Handoff Contract
 
-- [references/performance-budgets.md](references/performance-budgets.md) — Numeric budget table, web/DB/API/mobile profiling commands, indexing checks, and CI regression gates.
+- Reads: baseline traces, `.karya/architecture.md`, and hot-path modules from `.agent-cache/repomap.json`.
+- Writes: minimal targeted optimization diff and `.karya/perf-report.md` (before/after table + regression gate).
+- Hands off to `pariksha` (correctness check) and `pravaha` (CI budget enforcement).
 
-## Done Checklist
+## Failure Modes & Recovery
 
-- [ ] Reproducible before-and-after metrics recorded in handoff payload.
-- [ ] Zero N+1 queries or full-table scans on hot paths (`EXPLAIN QUERY PLAN` checked).
-- [ ] Core Web Vitals (`LCP < 2.5s`, `INP < 200ms`, `CLS < 0.1`) and bundle limits satisfied.
-- [ ] `pariksha` functional/a11y tests remain green after optimization.
-- [ ] Ready handoff emitted to `pravaha` / `samnvaya` with regression gate details.
+- **Optimizing without a baseline**: Stop immediately; measure first so regressions and no-ops are never shipped.
+- **Caching over a missing index**: Remove premature cache complexity and fix the underlying `EXPLAIN QUERY PLAN` scan instead.
+- **Breaking authz or accessibility for speed**: Revert immediately; security (`kavach`) and accessibility (`sarvocchata`) never regress for benchmarks.
+- **Unreproducible noisy benchmark**: Pin dataset size, warm-up passes, and environment notes in `.karya/perf-report.md`.
+
+## Exit Evidence Gate
+
+- [ ] Reproducible before AND after measurements recorded in `.karya/perf-report.md`.
+- [ ] Hard budgets checked (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, zero N+1, indexed hot queries).
+- [ ] `pariksha` confirmed green with zero behavioral or accessibility regressions.
+- [ ] Ready handoff emitted to `pravaha` / `samnvaya`.

@@ -1,26 +1,30 @@
 ---
 name: shuddhi
 description: >
-  Refactoring, simplification, dead-code removal, and code-hygiene specialist.
-  Activate when cleaning technical debt, splitting oversized files, removing
-  unused exports/dependencies, collapsing duplication after the third copy,
-  or flattening deep nesting under a green test harness.
+  Simplifies and cleans existing codebases by removing dead code, unused
+  exports, orphan dependencies, deep nesting, oversized files, and repeated
+  logic while preserving exact behavior under green tests. Use whenever the
+  user asks to refactor messy code, clean technical debt, delete unused files
+  or imports, run knip/vulture/cargo machete, flatten nested conditionals, or
+  split a huge module without changing behavior. Do NOT use for adding new
+  features, fixing bugs, writing new test suites from scratch, or optimizing
+  runtime latency and SQL queries.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "10-refactor"
   swarm_role: "refactoring-specialist"
   triggers:
-    - "removing dead code, unused exports, or stale dependencies"
-    - "flattening deep nesting or splitting oversized modules (>300 lines)"
-    - "collapsing repeated logic while preserving exact existing behavior"
+    - "removing dead code, unused exports, stale imports, or orphan deps"
+    - "flattening deep nesting or splitting oversized modules (over 300 lines)"
+    - "collapsing duplicated logic while preserving exact existing behavior"
   consumes:
-    - "existing source code with green pariksha test suite"
-    - "complexity or duplication findings from reviews"
+    - "working source code covered by green pariksha tests"
+    - ".agent-cache/repomap.json"
   produces:
-    - "smaller, cleaner, behavior-preserving diff"
-    - "green pariksha verification and refreshed smriti hashmap"
+    - "smaller behavior-preserving diff and .karya/refactor-notes.md"
+    - "refreshed .agent-cache/CONTEXT.md"
   connects_to:
     - "samnvaya"
     - "smriti"
@@ -32,35 +36,47 @@ metadata:
 
 # Shuddhi — Refactoring, Simplification & Code Hygiene
 
-Keep a solo developer's codebase small, boring, and fast for both humans and AI agents to edit—without ever changing observable behavior.
+Reduce complexity, dead code, and reading hops without altering observable behavior or breaking green tests.
 
-## Safe Refactor Loop
+## When to Activate & Scope Boundaries
 
-1. **Verify Safety Net First**: Confirm **`pariksha`** tests covering the target module pass BEFORE editing. If missing, request a characterization test first—never refactor blind.
-2. **Isolate One Kind of Change**: Separate behavior-preserving cleanup from feature work or bug fixes so diffs stay easy to review and revert.
-3. **Subtract Before Abstracting**:
-   - Delete unused files, dead branches, obsolete feature flags, stale comments, and unused dependencies.
-   - Flatten nested conditionals with guard clauses and early returns.
-   - Collapse duplicated logic **only after the 3rd concrete repetition** (Rule of Three)—never build speculative generic helpers.
-   - Split files exceeding ~300 lines along cohesive feature/responsibility seams aligned with `sanrachana`.
-4. **Tighten Compiler & Linter Flags**: Fix newly surfaced warnings instead of adding suppression pragmas.
-5. **Re-Verify & Re-Index**: Run full relevant `pariksha` tests + typecheck + lint after edits, then run `python3 scripts/build_repomap.py` (`smriti`) so `.agent-cache/CONTEXT.md` reflects the streamlined layout.
+- Activate on dead code, unused deps/exports, high nesting, oversized files (`> 300` lines), duplicated blocks (3+ copies), and lint debt cleanup.
+- Redirect out-of-scope requests: new features or bug fixes (`nirmana`), writing fresh test suites (`pariksha`), runtime perf/SQL tuning (`vega`), API/DB contract redesign (`sanrachana`), CSS/visual polish (`sarvocchata`).
 
-## Hard Constraints
+## Pre-Flight Checks & Inputs
 
-- **NEVER** mix behavioral feature changes into a refactoring diff.
-- **NEVER** refactor code lacking test coverage without adding minimal characterization checks first.
-- **NEVER** delete a public export, CLI flag, migration, or env var without grepping all consumers and confirming removal safety.
-- **NEVER** add clever indirection that increases total reading hops for agents.
+- Read `.agent-cache/CONTEXT.md` and inspect target symbols/imports in `.agent-cache/repomap.json`.
+- Confirm green `pariksha` tests cover the target module BEFORE editing:
+  - IF tests do not exist, stop and request minimal characterization tests from `pariksha` first—never refactor blind.
+- Check dead-code scanners (`knip`, `ruff`, `vulture`, `cargo machete`, `staticcheck`); fallback to AST/grep cross-reference checks if absent.
 
-## Progressive Disclosure
+## Execution Workflow
 
-- [references/simplification-playbook.md](references/simplification-playbook.md) — Strangler-fig safe refactors, complexity thresholds, dead-code detection commands across ecosystems, and cleanup checklist.
+1. Read `references/simplification-playbook.md` before splitting large modules, setting complexity limits, or pruning exports.
+2. Run the target test suite BEFORE edits and record the green baseline.
+3. Apply one cohesive cleanup pass at a time:
+   - IF removing unused exports, files, flags, or deps, grep all callers first (including configs, CLI entrypoints, and docs).
+   - IF splitting a module `> 350` lines, follow strangler-fig steps—move one pure slice at a time and re-run tests after each move.
+   - ELSE flatten nesting via guard clauses, remove dead comments/branches, and extract shared helpers only on the 3rd identical copy (Rule of Three).
+4. Re-run `pariksha` tests, strict lint, and typecheck without changing assertions or adding suppressions.
+5. Run `python3 scripts/build_repomap.py` (`smriti`) and write `.karya/refactor-notes.md` summarizing net LOC/complexity delta.
 
-## Done Checklist
+## Inter-Skill Handoff Contract
 
-- [ ] `pariksha` suite passed both BEFORE and AFTER refactoring with zero changed assertions.
-- [ ] Net complexity, nesting depth, or lines of code reduced (no speculative wrappers added).
-- [ ] Unused imports, dead files, and orphan dependencies removed cleanly.
-- [ ] Strict linter/typecheck exits `0` with zero new suppression comments.
-- [ ] `smriti` refreshed via `python3 scripts/build_repomap.py` and handoff emitted to `samnvaya`.
+- Reads: green `pariksha` baseline, `.agent-cache/repomap.json`, and review findings.
+- Writes: streamlined source files, `.karya/refactor-notes.md`, and refreshed `.agent-cache/CONTEXT.md`.
+- Hands off to `pariksha` (regression check) and `samnvaya` (final rollup).
+
+## Failure Modes & Recovery
+
+- **Mixing feature or bug edits into cleanup**: Split out behavioral changes and route them to `nirmana`.
+- **Deleting a dynamically referenced symbol**: Restore immediately and verify reflection, CLI, config, and doc references before deleting.
+- **Over-abstraction increasing indirection**: Undo premature helper wrappers when fewer than 3 real callers exist.
+- **Test fails mid-refactor**: Revert the last small move, inspect the invariant violated, and retry in a smaller step.
+
+## Exit Evidence Gate
+
+- [ ] `pariksha` suite passed BEFORE and AFTER refactoring with zero weakened assertions.
+- [ ] Net LOC, nesting depth, or duplication reduced with zero speculative abstractions added.
+- [ ] Strict linter/typecheck exits `0` with zero new suppression pragmas.
+- [ ] `.agent-cache/CONTEXT.md` refreshed via `smriti` and `.karya/refactor-notes.md` recorded.

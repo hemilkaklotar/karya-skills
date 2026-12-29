@@ -96,19 +96,37 @@ flowchart LR
 
 ---
 
+## Make Agents Auto-Trigger Skills Reliably
+
+Skills are lazy-loaded by default. Pair the installed suite with a lightweight always-loaded routing layer so agents invoke the right skill automatically on every natural-language prompt (no `/skill-name` required):
+
+| Client | Drop-In Template | Install Command |
+| --- | --- | --- |
+| **AGENTS.md / CLAUDE.md / Codex / Gemini / OpenCode** | [routing/AGENTS.snippet.md](routing/AGENTS.snippet.md) | `python3 scripts/sync_skills.py --install-routing <project-dir>` (append `AGENTS.karya-skills.md` into `AGENTS.md` or `CLAUDE.md`) |
+| **Cursor** | [routing/karya-skills.mdc](routing/karya-skills.mdc) | `python3 scripts/sync_skills.py --install-routing <project-dir>` (copies to `.cursor/rules/karya-skills.mdc` with `alwaysApply: true`) |
+| **Claude Code Hook** | [routing/claude-hook/skill-activation-prompt.py](routing/claude-hook/skill-activation-prompt.py) | `python3 scripts/sync_skills.py --install-claude-hook ~/.claude` (then merge `hooks/settings.snippet.json` into `~/.claude/settings.json`) |
+
 ## Quick Start (Offline / Zero-Node Alternative)
 
 All repository automation scripts require **Python 3 standard library only** (use `python` on Windows if `python3` is unavailable):
 
 ```bash
-# 1. Discover, wire into skills-manifest.json, and link into your agent folder
-python3 scripts/sync_skills.py --link-to .agents/skills
+# 1. Discover, wire into skills-manifest.json, link skills, and install routing helpers
+python3 scripts/sync_skills.py --link-to .agents/skills --install-routing .
 
 # 2. Build incremental SHA-256 repository hashmap and .agent-cache/CONTEXT.md
 python3 scripts/build_repomap.py
 
-# 3. Run schema, line-budget, manifest parity, naming, and static security gates
+# 3. Run spec compliance, repo hygiene, security, and trigger evals
+python3 scripts/validate_skills.py
 python3 scripts/validate_repo.py
+python3 scripts/run_trigger_evals.py --mode rules
+```
+
+Run live Claude Code verification (requires `claude` CLI on `PATH`):
+
+```bash
+python3 scripts/run_trigger_evals.py --mode claude
 ```
 
 ---

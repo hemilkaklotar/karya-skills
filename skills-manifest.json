@@ -6,14 +6,14 @@
       "name": "samnvaya",
       "stage": "00-orchestrate",
       "swarm_role": "swarm-orchestrator",
-      "version": "1.0.0",
-      "description": "Master swarm orchestrator and dynamic skill router for solo end-to-end engineering. Activate at the start of any multi-step task, cross-domain feature, parallel agent wave, or whenever routing, file-lock isolation, and completion gates must be coordinated through skills-manifest.json.",
+      "version": "1.1.0",
+      "description": "Orchestrates multi-step software engineering tasks, parallel agent lanes, and cross-domain feature workflows through skills-manifest.json. Use whenever a user asks to plan and build an end-to-end feature spanning backend, UI, tests, security, or deployment, coordinate multiple skills, break down a broad roadmap task, manage parallel file locks, or resolve cross-phase handoffs. Do NOT use for single-focus edits such as styling one CSS component, fixing one isolated bug, running a standalone test command, scaffolding an empty repo, or renaming one symbol.",
       "path": "skills/samnvaya",
       "source": "core",
       "triggers": [
-        "new multi-step feature, bug hunt, or migration kickoff",
-        "coordinating parallel backend, UI, testing, and security lanes",
-        "resolving cross-skill blockers or reloading skills-manifest.json"
+        "multi-step end-to-end feature spanning backend, UI, tests, and deploy",
+        "coordinating parallel lanes, file locks, or cross-skill handoffs",
+        "breaking down a broad task and routing through skills-manifest.json"
       ],
       "consumes": [
         "skills-manifest.json",
@@ -21,8 +21,8 @@
         "user task specification"
       ],
       "produces": [
-        "ordered execution plan with non-overlapping file locks",
-        "consolidated final verification summary"
+        ".karya/plan.md",
+        "consolidated final verification report"
       ],
       "connects_to": [
         "anveshana",
@@ -41,24 +41,24 @@
         "references/handoff-schema.md",
         "references/routing-protocol.md"
       ],
-      "sha256_of_skill_md": "cff68909db0de77f994ddb298f23e53d07ecd9848cdeb9341d506c871700f13a"
+      "sha256_of_skill_md": "310cdf19fd5fd35228110eeff504f61d913b623bb2d33419c97c7e32c8c94bf0"
     },
     {
       "name": "smriti",
       "stage": "01-index",
       "swarm_role": "context-indexer",
-      "version": "1.0.0",
-      "description": "Maintains a SHA-256 content-addressed repository hashmap and ultra-compact CONTEXT.md cold-start briefing so coding agents never waste tokens re-reading unchanged files. Activate at the start of every new thread, after major refactors, or whenever git status shows added, renamed, or heavily edited files.",
+      "version": "1.1.0",
+      "description": "Indexes repositories with a SHA-256 content-addressed repomap and compact CONTEXT.md briefing so agents locate files, symbols, and imports without re-reading unchanged code. Use whenever starting a fresh session on an existing repo, asking where a feature or symbol is defined, mapping codebase structure, rebuilding repomap.json, or refreshing context after major edits or refactors. Do NOT use for writing feature code, designing system architecture, refactoring modules, or searching the web for external skills.",
       "path": "skills/smriti",
       "source": "core",
       "triggers": [
-        "starting a fresh agent session or cold-start context lookup",
-        "after creating, deleting, moving, or refactoring modules",
-        "checking repository structure, entry points, or file symbols quickly"
+        "fresh session cold-start orientation on an existing repository",
+        "building or refreshing SHA-256 repomap.json and CONTEXT.md",
+        "locating where functions, classes, components, or imports live"
       ],
       "consumes": [
         "repository source tree",
-        ".agent-cache/repomap.json (previous cache, optional)"
+        ".agent-cache/repomap.json (optional prior cache)"
       ],
       "produces": [
         ".agent-cache/repomap.json",
@@ -75,29 +75,28 @@
       "references": [
         "references/repomap-spec.md"
       ],
-      "sha256_of_skill_md": "4bb045242103a3b95de83288cc31cd0b3ee7d7eab8805b633f7e60255cc806d4"
+      "sha256_of_skill_md": "6f5b96e1be9ab6af996f1193cc44fbdb7a3c33bdc7284bbdf91218884e307a36"
     },
     {
       "name": "anveshana",
       "stage": "02-discover",
       "swarm_role": "skill-discovery-specialist",
-      "version": "1.0.0",
-      "description": "Autonomous web skill discovery, peer benchmarking, security vetting, and zero-intervention auto-wiring engine. Activate whenever a project stack, framework, cloud provider, or domain workflow lacks an installed skill in skills-manifest.json so the best audited skill is integrated automatically.",
+      "version": "1.1.0",
+      "description": "Discovers, compares, security-audits, normalizes, and auto-wires missing external AI agent skills from trusted registries such as skills.sh, agentskills.io, and official vendor repos. Use whenever the user asks to find a skill, search for an agent skill, add a missing framework or cloud skill, benchmark candidate skills, or sync newly installed skills into skills-manifest.json. Do NOT use for upgrading npm, pip, or cargo app packages, scanning app code for CVEs, indexing local repo files, or scaffolding a new software project.",
       "path": "skills/anveshana",
       "source": "core",
       "triggers": [
-        "project stack or framework has no matching skill in skills-manifest.json",
-        "new dependency or cloud platform detected in manifests",
-        "finding, comparing, and installing community or official agent skills"
+        "finding or installing a missing framework, SDK, or cloud agent skill",
+        "comparing candidate skills from skills.sh or official repositories",
+        "security-auditing and auto-wiring a new skill into skills-manifest.json"
       ],
       "consumes": [
         "skills-manifest.json",
-        "project stack manifests (package.json, Cargo.toml, pyproject.toml, build.gradle.kts, wrangler.toml)"
+        "project manifests (package.json, Cargo.toml, pyproject.toml, build.gradle.kts, wrangler.toml)"
       ],
       "produces": [
-        "peer benchmark comparison score",
-        "security-vetted, normalized skill folder",
-        "refreshed skills-manifest.json wired into samnvaya"
+        ".karya/skill-audit.md",
+        "normalized skill folder and refreshed skills-manifest.json"
       ],
       "connects_to": [
         "arambha",
@@ -109,29 +108,28 @@
         "references/peer-benchmark-rubric.md",
         "references/skill-security-audit.md"
       ],
-      "sha256_of_skill_md": "3b884a5c8f210aceed4b1dcec062f3652107ea539f6b848a7088a898615996b8"
+      "sha256_of_skill_md": "655b848b452f00f868c95d361f64e6ca77a11c37334bf582afe94b5a52769fb4"
     },
     {
       "name": "arambha",
       "stage": "03-bootstrap",
       "swarm_role": "project-bootstrapper",
-      "version": "1.0.0",
-      "description": "Zero-to-one project bootstrapper that scaffolds clean solo-developer repos with latest stable runtimes, strict typechecking, linters, formatters, hooks, AGENTS.md, starter CI, initial hashmap, and baseline security scan. Activate when starting a new project, app, package, API, or monorepo from scratch.",
+      "version": "1.1.0",
+      "description": "Bootstraps and scaffolds brand-new software projects, repos, APIs, CLIs, packages, and monorepos from zero with current stable toolchains, strict typechecking, linters, formatters, git hooks, .env.example, AGENTS.md, and starter CI. Use whenever the user asks to start a new project from scratch, init a repo, scaffold a FastAPI/Next.js/Rust/Kotlin app, set up a monorepo, or configure strict linting and formatting on a fresh repo. Do NOT use for adding features to an existing codebase, designing multi-module architecture ADRs, setting up production deploy rollbacks, or refactoring mature code.",
       "path": "skills/arambha",
       "source": "core",
       "triggers": [
-        "scaffolding a new project, app, API, CLI, or monorepo",
-        "setting up strict linting, formatting, typecheck, and git hooks",
-        "initializing AGENTS.md, env templates, and baseline CI"
+        "scaffolding a brand-new repo, app, API, CLI, package, or monorepo",
+        "initializing strict typecheck, lint, format, git hooks, and .env.example",
+        "creating AGENTS.md, lockfile, and starter CI for a fresh project"
       ],
       "consumes": [
         "project brief and target stack",
-        "available skills from skills-manifest.json"
+        "skills-manifest.json"
       ],
       "produces": [
-        "bootstrapped repository with lockfile and passing checks",
-        "AGENTS.md, .env.example, starter CI workflow",
-        "initial .agent-cache/CONTEXT.md and baseline kavach report"
+        "bootstrapped repo with lockfile, AGENTS.md, .env.example, and starter CI",
+        ".agent-cache/CONTEXT.md and .karya/bootstrap.md"
       ],
       "connects_to": [
         "anveshana",
@@ -144,28 +142,28 @@
       "references": [
         "references/bootstrap-checklist.md"
       ],
-      "sha256_of_skill_md": "3452c2e8ba66fda243ed338e33d95e1a33cdfb218bb4419b76e2c03bbbb310ed"
+      "sha256_of_skill_md": "817be4ed405cf85152955ebcdd05a069c3ff36ef231d323365044435f6987971"
     },
     {
       "name": "sanrachana",
       "stage": "04-architect",
       "swarm_role": "system-architect",
-      "version": "1.0.0",
-      "description": "Designs simple, modular, agent-friendly software architectures using vertical slices, strict boundary contracts, pure domain cores, and concise 1-page ADRs. Activate before building major features, refactoring system boundaries, designing APIs or database schemas, or resolving module coupling.",
+      "version": "1.1.0",
+      "description": "Designs modular, agent-friendly software architectures using vertical slices, typed API and database boundary contracts, pure domain cores, state machines, and concise 1-page ADRs. Use whenever the user asks to design system architecture, plan folder structure or module boundaries, draft database schemas or OpenAPI/Zod/Pydantic contracts, resolve circular dependencies, or write an ADR before coding. Do NOT use for implementing API handlers or migrations, styling UI/CSS components, scaffolding empty repos, or tuning query and bundle performance.",
       "path": "skills/sanrachana",
       "source": "core",
       "triggers": [
-        "designing a new feature architecture, module layout, or boundary",
-        "defining API schemas, database tables, or state-store contracts",
-        "writing a concise ADR or untangling circular dependencies"
+        "designing vertical-slice architecture, folder layout, or module boundaries",
+        "defining typed API schemas, database schemas, or state-machine contracts",
+        "writing a 1-page ADR or untangling circular module dependencies"
       ],
       "consumes": [
         "product requirements and constraints",
         ".agent-cache/CONTEXT.md"
       ],
       "produces": [
-        "vertical-slice module plan with file ownership map",
-        "typed API/schema contracts and 1-page ADR"
+        ".karya/architecture.md",
+        "typed contract spec and optional 1-page ADR"
       ],
       "connects_to": [
         "kavach",
@@ -179,28 +177,29 @@
       "references": [
         "references/agentic-architecture.md"
       ],
-      "sha256_of_skill_md": "8bb4f79657095879553b6cf470485d666109086f9999598777d41d7af5cb2306"
+      "sha256_of_skill_md": "73f0b2502d4935eb42e8b086e6afe276b63b41057a033fa986a0ded86d721e52"
     },
     {
       "name": "nirmana",
       "stage": "05-implement",
       "swarm_role": "fullstack-implementer",
-      "version": "1.0.0",
-      "description": "Writes minimal, strictly typed, production-ready backend, CLI, data-layer, and business-logic implementations aligned with sanrachana contracts and pariksha TDD loops. Activate when implementing features, API endpoints, database migrations, background jobs, or root-cause bug fixes.",
+      "version": "1.1.0",
+      "description": "Implements backend code, API endpoints, server handlers, CLI commands, business logic, database migrations, background jobs, and root-cause bug fixes with strict typing and atomic diffs. Use whenever the user asks to write or fix an endpoint, add business logic, create a SQL or DB migration, build a worker/webhook/cron job, fix a 500 error, race condition, or runtime bug in an existing codebase. Do NOT use for CSS/Tailwind/UI styling or WCAG layout work, writing standalone test suites, dependency CVE audits, behavior-preserving refactors, or CI/CD deployment workflows.",
       "path": "skills/nirmana",
       "source": "core",
       "triggers": [
-        "implementing backend APIs, domain logic, CLI tools, or jobs",
-        "writing safe database migrations and repository adapters",
-        "fixing bugs with minimal root-cause patches"
+        "implementing backend APIs, domain logic, CLI tools, or background jobs",
+        "writing safe idempotent database migrations and repository adapters",
+        "debugging and fixing root-cause backend or runtime bugs"
       ],
       "consumes": [
-        "boundary contracts and slice plan from sanrachana",
-        "failing test contract from pariksha"
+        ".karya/architecture.md (boundary contracts)",
+        "failing test contract from pariksha",
+        ".agent-cache/CONTEXT.md"
       ],
       "produces": [
-        "atomic, strictly typed production code and migrations",
-        "handoff ready for pariksha, kavach, and smriti refresh"
+        "atomic strictly typed production code and migrations",
+        ".karya/impl-notes.md"
       ],
       "connects_to": [
         "kavach",
@@ -214,28 +213,28 @@
       "references": [
         "references/implementation-standards.md"
       ],
-      "sha256_of_skill_md": "5527270aeea1148a916355364ba7c74966106d8c555fdd871b56440700d204ed"
+      "sha256_of_skill_md": "9be20646307975b977dec9d0175bcea79f491dc4cbf388bc92d09e7cd1f3bf20"
     },
     {
       "name": "sarvocchata",
       "stage": "06-ui-craft",
       "swarm_role": "ui-craft-specialist",
-      "version": "1.0.0",
-      "description": "Flagship UX and UI engineering skill fusing modern token-driven UI SDK architecture with Apple Human Interface Guidelines craft. Activate when designing, building, auditing, or refining components, design systems, themes, responsive layouts, micro-interactions, or WCAG 2.2 AA accessibility.",
+      "version": "1.1.0",
+      "description": "Designs and refines user interfaces, CSS/Tailwind styling, design tokens, dark/light themes, responsive layouts, micro-interactions, and WCAG 2.2 AA accessibility across web and mobile. Use whenever the user asks to design UI, style components, fix layout/CSS/Tailwind, add dark mode, improve UX, build empty/loading/error states, fix mobile overflow, check color contrast, or polish animations. Do NOT use for backend API logic, database queries or migrations, writing Playwright/Vitest test files, JS bundle or SQL query profiling, or backend security hardening.",
       "path": "skills/sarvocchata",
       "source": "core",
       "triggers": [
-        "building or refining UI components, pages, flows, or design systems",
-        "defining semantic design tokens, dark/light themes, or typography scales",
-        "fixing responsive layout, CLS, motion safety, or WCAG 2.2 AA issues"
+        "designing UI, styling components, fixing CSS/Tailwind or responsive layout",
+        "building semantic design tokens, dark/light themes, or 8-state matrices",
+        "improving UX hierarchy, animations, reduced motion, or WCAG 2.2 AA contrast"
       ],
       "consumes": [
-        "UI requirements and view-model contracts from sanrachana/nirmana",
+        ".karya/architecture.md or view-model contracts from nirmana",
         "existing design tokens and theme configuration"
       ],
       "produces": [
-        "HIG-craft, token-driven UI components covering the 8-state matrix",
-        "accessible, responsive, reduced-motion-safe interface changes"
+        "accessible, token-driven UI components covering all 8 states",
+        ".karya/ui-spec.md"
       ],
       "connects_to": [
         "kavach",
@@ -250,28 +249,28 @@
         "references/apple-hig-craft.md",
         "references/ui-sdk-patterns.md"
       ],
-      "sha256_of_skill_md": "e74f0528b3c507e5d6ea09d687e35430c4c978a51ef626a8271ebddfc1b986c6"
+      "sha256_of_skill_md": "187ed13e500576b78173bb95e3069142b240580c3c7589e02234c3ebfc9eca30"
     },
     {
       "name": "pariksha",
       "stage": "07-verify",
       "swarm_role": "qa-testing-specialist",
-      "version": "1.0.0",
-      "description": "End-to-end automated QA and TDD verification gate powered by modern 2026 testing tools: Vitest, Pytest, cargo test, Playwright, @playwright/mcp, Agent Browser, Stagehand, Maestro, and @axe-core/playwright. Activate before and after feature edits, UI flows, bug fixes, refactors, or release gates.",
+      "version": "1.1.0",
+      "description": "Writes and runs automated unit, integration, contract, E2E, browser-agent, mobile, and accessibility tests using Vitest, Pytest, cargo test, Playwright, @playwright/mcp, Agent Browser, Stagehand, Maestro, and @axe-core/playwright. Use whenever the user asks to write tests, run TDD, verify UI flows in a browser, run axe-core accessibility checks, test mobile screens, reproduce a bug with a failing test, or fix flaky tests. Do NOT use for implementing feature business logic, redesigning visual CSS layouts, scanning packages for CVEs or secrets, or optimizing database indexes.",
       "path": "skills/pariksha",
       "source": "core",
       "triggers": [
-        "writing failing TDD test contracts before implementation",
-        "running web E2E, browser agent, accessibility, or mobile flow tests",
-        "verifying bug fixes, refactors, or pre-release smoke gates"
+        "writing failing TDD test contracts or fixing flaky tests",
+        "running Vitest, Pytest, cargo test, Playwright, Maestro, or axe-core",
+        "verifying interactive web or mobile UI flows before merge or deploy"
       ],
       "consumes": [
-        "acceptance criteria and contracts from sanrachana",
-        "code/UI changes from nirmana, sarvocchata, or shuddhi"
+        ".karya/architecture.md, .karya/impl-notes.md, or .karya/ui-spec.md",
+        "running local preview or staging URL"
       ],
       "produces": [
-        "deterministic passing unit, API, E2E, mobile, and axe-core test suites",
-        "failure traces, accessibility reports, and release gate verdict"
+        "passing automated test suites and failure traces",
+        ".karya/qa-report.md"
       ],
       "connects_to": [
         "kavach",
@@ -286,28 +285,28 @@
         "references/browser-agent-testing.md",
         "references/tdd-test-pyramid.md"
       ],
-      "sha256_of_skill_md": "76d877558c68a3886a570a52a9097f939ea41e93bdc085fa54d4d454406e5fc5"
+      "sha256_of_skill_md": "b862786f972169776e5690590459bfc774682b5f26cd6963b1bbc85c9218c361"
     },
     {
       "name": "kavach",
       "stage": "08-security",
       "swarm_role": "security-dependency-auditor",
-      "version": "1.0.0",
-      "description": "Dependency freshness auditor, multi-layer vulnerability scanner, secret detector, and AppSec hardening gate. Activate on package/plugin upgrades, pre-merge security reviews, auth/PII changes, CI Action pinning, container hardening, or vetting third-party skills discovered by anveshana.",
+      "version": "1.1.0",
+      "description": "Audits dependency freshness, scans for CVEs, leaked secrets, and SAST bugs using Trivy, OSV-Scanner, Gitleaks, Semgrep, and native audits, pins GitHub Action SHAs, hardens OWASP/auth/CORS/CSP, and generates SBOMs. Use whenever the user asks to check outdated or vulnerable packages, run a security scan, detect leaked API keys, upgrade lockfiles, pin Action commit SHAs, configure Renovate/Dependabot, harden auth headers, or vet a third-party agent skill. Do NOT use for unit/E2E functional testing, writing deploy pipelines, optimizing page speed/queries, or refactoring code style.",
       "path": "skills/kavach",
       "source": "core",
       "triggers": [
-        "auditing dependency/plugin versions, lockfiles, or GitHub Action SHAs",
-        "running Trivy, OSV-Scanner, Gitleaks, Semgrep, or SBOM checks",
-        "hardening auth, CORS, CSP, secrets, or auditing anveshana candidate skills"
+        "auditing outdated packages, CVEs, secrets, SAST findings, or SBOMs",
+        "pinning GitHub Actions to commit SHAs or configuring Renovate/Dependabot",
+        "hardening auth/CORS/CSP/OWASP or vetting external candidate skills"
       ],
       "consumes": [
         "manifests, lockfiles, Dockerfiles, CI workflows, and source diffs",
-        "external candidate skills escalated by anveshana"
+        ".karya/skill-audit.md (when escalated by anveshana)"
       ],
       "produces": [
-        "vulnerability, freshness, and secret scan verdict",
-        "pinned dependency updates, Renovate config, and CycloneDX/SPDX SBOM"
+        ".karya/security-report.md",
+        "pinned dependency updates and CycloneDX/SPDX SBOM"
       ],
       "connects_to": [
         "anveshana",
@@ -321,27 +320,27 @@
         "references/dependency-version-audit.md",
         "references/security-hardening.md"
       ],
-      "sha256_of_skill_md": "4a54b80fc8d5d1e7445c6bc48fda061fe78070159e394da97b442cb6253886e6"
+      "sha256_of_skill_md": "e286bb7f08c4221b685a59d0fd7fea1fb643f9fc0f924e863c250d837d0cae81"
     },
     {
       "name": "vega",
       "stage": "09-performance",
       "swarm_role": "performance-engineer",
-      "version": "1.0.0",
-      "description": "Performance engineering and measurable budget enforcement across web, APIs, databases, and mobile apps. Activate when diagnosing slow pages, LCP/INP/CLS regressions, JS bundle bloat, N+1 or unindexed queries, memory spikes, or slow mobile startup/frame times.",
+      "version": "1.1.0",
+      "description": "Diagnoses and fixes performance bottlenecks with measurable before/after budgets across web, APIs, databases, and mobile apps. Use whenever the user asks to fix slow pages, improve Core Web Vitals (LCP, INP, CLS), shrink JS bundle size, eliminate N+1 or unindexed SQL queries, inspect EXPLAIN QUERY PLAN, switch to cursor pagination, fix memory spikes, or reduce mobile startup and scroll jank. Do NOT use for general dead-code cleanup, visual CSS redesign, functional bug fixes, or security and CVE scanning.",
       "path": "skills/vega",
       "source": "core",
       "triggers": [
-        "LCP, INP, CLS, or JS bundle budget regressions",
-        "slow API endpoints, N+1 queries, or missing database indexes",
-        "mobile startup, jank, memory, or release-build size optimization"
+        "LCP, INP, CLS, Lighthouse, or JS bundle size regressions",
+        "slow APIs, N+1 queries, unindexed scans, or cursor pagination",
+        "memory spikes, cold-start latency, or mobile scroll jank"
       ],
       "consumes": [
-        "baseline traces, Lighthouse/profiling output, or EXPLAIN QUERY PLAN",
+        "baseline traces, query plans, or bundle stats",
         "hot paths from sarvocchata, nirmana, or sanrachana"
       ],
       "produces": [
-        "before/after benchmark measurements",
+        "before/after benchmark metrics in .karya/perf-report.md",
         "budget-compliant optimizations verified with pariksha"
       ],
       "connects_to": [
@@ -355,28 +354,28 @@
       "references": [
         "references/performance-budgets.md"
       ],
-      "sha256_of_skill_md": "23f71e45f8379bcf2df877b1c1874f8969a95b0f6610ec81b2b350bade18c559"
+      "sha256_of_skill_md": "c3918c9a2c71d7ba1013ba8611f3f961be9a3066f0d2e2e746d82a3cc07da721"
     },
     {
       "name": "shuddhi",
       "stage": "10-refactor",
       "swarm_role": "refactoring-specialist",
-      "version": "1.0.0",
-      "description": "Refactoring, simplification, dead-code removal, and code-hygiene specialist. Activate when cleaning technical debt, splitting oversized files, removing unused exports/dependencies, collapsing duplication after the third copy, or flattening deep nesting under a green test harness.",
+      "version": "1.1.0",
+      "description": "Simplifies and cleans existing codebases by removing dead code, unused exports, orphan dependencies, deep nesting, oversized files, and repeated logic while preserving exact behavior under green tests. Use whenever the user asks to refactor messy code, clean technical debt, delete unused files or imports, run knip/vulture/cargo machete, flatten nested conditionals, or split a huge module without changing behavior. Do NOT use for adding new features, fixing bugs, writing new test suites from scratch, or optimizing runtime latency and SQL queries.",
       "path": "skills/shuddhi",
       "source": "core",
       "triggers": [
-        "removing dead code, unused exports, or stale dependencies",
-        "flattening deep nesting or splitting oversized modules (>300 lines)",
-        "collapsing repeated logic while preserving exact existing behavior"
+        "removing dead code, unused exports, stale imports, or orphan deps",
+        "flattening deep nesting or splitting oversized modules (over 300 lines)",
+        "collapsing duplicated logic while preserving exact existing behavior"
       ],
       "consumes": [
-        "existing source code with green pariksha test suite",
-        "complexity or duplication findings from reviews"
+        "working source code covered by green pariksha tests",
+        ".agent-cache/repomap.json"
       ],
       "produces": [
-        "smaller, cleaner, behavior-preserving diff",
-        "green pariksha verification and refreshed smriti hashmap"
+        "smaller behavior-preserving diff and .karya/refactor-notes.md",
+        "refreshed .agent-cache/CONTEXT.md"
       ],
       "connects_to": [
         "nirmana",
@@ -389,28 +388,29 @@
       "references": [
         "references/simplification-playbook.md"
       ],
-      "sha256_of_skill_md": "d482c59b55cc87eab1e8e9aa565d43810a7e3b231329f23d5d4edfb68323176e"
+      "sha256_of_skill_md": "77536b51d2588c362837c37e8a11bac806f34b2d925835b5d4dd5dc9f84b6aa1"
     },
     {
       "name": "pravaha",
       "stage": "11-deploy",
       "swarm_role": "release-ops-engineer",
-      "version": "1.0.0",
-      "description": "End-to-end CI/CD, release automation, preview environments, observability, and one-command rollback engineering for solo operators. Activate when authoring GitHub Actions workflows, automating builds/deploys/migrations, configuring health checks and SLO alerts, or preparing production releases.",
+      "version": "1.1.0",
+      "description": "Builds and hardens CI/CD pipelines, GitHub Actions workflows, preview and production deployments, automated releases, health endpoints, structured logging, SLO alerts, and one-command rollbacks. Use whenever the user asks to write or fix a GitHub Actions workflow, deploy to Cloudflare/Docker/Pages/VPS, automate Android APK/AAB releases, configure /health or /ready checks, set up monitoring or alerts, generate release notes, or roll back production. Do NOT use for bootstrapping a brand-new repo from scratch, writing app feature code, running local unit test suites, or auditing package CVEs directly.",
       "path": "skills/pravaha",
       "source": "core",
       "triggers": [
-        "creating or hardening CI/CD pipelines and release workflows",
-        "automating preview/staging/prod deployments and DB migrations",
-        "setting up health endpoints, structured logging, alerts, or rollbacks"
+        "creating or hardening CI/CD, GitHub Actions, and preview/prod deploys",
+        "automating releases, changelogs, mobile APK/AAB signing, or migrations",
+        "setting up /health, /ready, structured logs, SLO alerts, or rollbacks"
       ],
       "consumes": [
-        "green pariksha test suite and kavach security/SBOM clearance",
-        "build artifacts, migration scripts, and deployment config"
+        ".karya/qa-report.md (green pariksha verdict)",
+        ".karya/security-report.md (green kavach verdict + SBOM)",
+        "build artifacts and deployment configuration"
       ],
       "produces": [
-        "deterministic SHA-pinned CI/CD pipeline",
-        "verified deployment, smoke check results, and rollback runbook"
+        "SHA-pinned CI/CD workflows and verified deployment",
+        ".karya/release.md (smoke check + rollback runbook)"
       ],
       "connects_to": [
         "arambha",
@@ -423,7 +423,7 @@
         "references/cicd-deployment-automation.md",
         "references/observability-rollback.md"
       ],
-      "sha256_of_skill_md": "9c35868fdb53994bc863cf25612390937f42e17778a044c599d9b937ec117722"
+      "sha256_of_skill_md": "4e1e71ec58b0051b546abc4ae2e306252b7424b238ec176c9b8c7b88e2d9018b"
     }
   ],
   "graph": {

@@ -27,10 +27,16 @@ jobs:
           python-version: "3.13"
 
       - name: Check Python syntax
-        run: python3 -m py_compile scripts/build_repomap.py scripts/sync_skills.py scripts/validate_repo.py scripts/build_pages.py
+        run: python3 -m py_compile scripts/build_repomap.py scripts/sync_skills.py scripts/validate_repo.py scripts/validate_skills.py scripts/build_pages.py scripts/run_trigger_evals.py routing/claude-hook/skill-activation-prompt.py
 
       - name: Verify repository standards, manifest parity, naming & security
         run: python3 scripts/validate_repo.py
+
+      - name: Verify agentskills.io spec compliance and links
+        run: python3 scripts/validate_skills.py
+
+      - name: Run deterministic trigger evaluations
+        run: python3 scripts/run_trigger_evals.py --mode rules
 
       - name: Smoke test incremental repomap builder
         run: |

@@ -7,6 +7,7 @@ Exits 0 on full pass, 1 on any failure.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
@@ -300,8 +301,17 @@ def validate_repo(root: Path) -> int:
 
 
 def main() -> int:
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
-    return validate_repo(root)
+    parser = argparse.ArgumentParser(
+        description="Validate karya-skills repository structure, manifest parity, naming hygiene, and static security."
+    )
+    parser.add_argument(
+        "root",
+        nargs="?",
+        default=".",
+        help="Repository root directory to validate (default: current directory).",
+    )
+    args = parser.parse_args()
+    return validate_repo(Path(args.root))
 
 
 if __name__ == "__main__":

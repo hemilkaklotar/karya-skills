@@ -49,13 +49,22 @@
       code: "npx skills add hemilkaklotar/karya-skills --all -g -a opencode -y",
       note: "Installs all 12 skills globally for OpenCode.",
     },
+    routing: {
+      code:
+        "# Copy AGENTS.snippet.md and Cursor alwaysApply .mdc rule into a project\n" +
+        "python3 scripts/sync_skills.py --install-routing .\n\n" +
+        "# Install Claude Code UserPromptSubmit auto-router hook\n" +
+        "python3 scripts/sync_skills.py --install-claude-hook ~/.claude",
+      note: "Adds an always-loaded router so agents automatically invoke matching skills without typing /skill-name.",
+    },
     python: {
       code:
         "git clone https://github.com/hemilkaklotar/karya-skills.git\n" +
         "cd karya-skills\n" +
-        "python3 scripts/sync_skills.py --link-to ~/.agents/skills\n" +
+        "python3 scripts/sync_skills.py --link-to ~/.agents/skills --install-routing .\n" +
         "python3 scripts/build_repomap.py\n" +
-        "python3 scripts/validate_repo.py",
+        "python3 scripts/validate_skills.py\n" +
+        "python3 scripts/run_trigger_evals.py --mode rules",
       note: "Zero-Node alternative using Python 3 standard library only (use `python` on Windows if `python3` is unmapped).",
     },
   };

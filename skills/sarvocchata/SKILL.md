@@ -1,26 +1,30 @@
 ---
 name: sarvocchata
 description: >
-  Flagship UX and UI engineering skill fusing modern token-driven UI SDK
-  architecture with Apple Human Interface Guidelines craft. Activate when
-  designing, building, auditing, or refining components, design systems,
-  themes, responsive layouts, micro-interactions, or WCAG 2.2 AA accessibility.
+  Designs and refines user interfaces, CSS/Tailwind styling, design tokens,
+  dark/light themes, responsive layouts, micro-interactions, and WCAG 2.2 AA
+  accessibility across web and mobile. Use whenever the user asks to design UI,
+  style components, fix layout/CSS/Tailwind, add dark mode, improve UX, build
+  empty/loading/error states, fix mobile overflow, check color contrast, or
+  polish animations. Do NOT use for backend API logic, database queries or
+  migrations, writing Playwright/Vitest test files, JS bundle or SQL query
+  profiling, or backend security hardening.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "06-ui-craft"
   swarm_role: "ui-craft-specialist"
   triggers:
-    - "building or refining UI components, pages, flows, or design systems"
-    - "defining semantic design tokens, dark/light themes, or typography scales"
-    - "fixing responsive layout, CLS, motion safety, or WCAG 2.2 AA issues"
+    - "designing UI, styling components, fixing CSS/Tailwind or responsive layout"
+    - "building semantic design tokens, dark/light themes, or 8-state matrices"
+    - "improving UX hierarchy, animations, reduced motion, or WCAG 2.2 AA contrast"
   consumes:
-    - "UI requirements and view-model contracts from sanrachana/nirmana"
+    - ".karya/architecture.md or view-model contracts from nirmana"
     - "existing design tokens and theme configuration"
   produces:
-    - "HIG-craft, token-driven UI components covering the 8-state matrix"
-    - "accessible, responsive, reduced-motion-safe interface changes"
+    - "accessible, token-driven UI components covering all 8 states"
+    - ".karya/ui-spec.md"
   connects_to:
     - "samnvaya"
     - "sanrachana"
@@ -30,42 +34,48 @@ metadata:
     - "vega"
 ---
 
-# Sarvocchata — UX, Modern UI SDK & Apple HIG Craft
+# Sarvocchata — UX, Modern UI SDK & Interface Craft
 
-Deliver calm, unmistakable, high-craft interfaces by uniting token-driven UI SDK engineering with Apple Human Interface Guidelines precision.
+Build calm, accessible, token-driven interfaces with crisp visual hierarchy, complete component state coverage, and interruptible motion.
 
-## Core Craft Pillars
+## When to Activate & Scope Boundaries
 
-- **Clarity, Deference, Depth**: Clear typographic hierarchy, 4pt/8pt spatial rhythm, optical icon-text alignment, high signal-to-noise ratio, max one primary CTA per viewport section, content-first chrome, and zero layout shift (CLS).
-- **UI SDK Discipline**: Drive styling strictly from 3-tier semantic tokens (primitive → semantic → component) preserving dynamic brand/tenant theming; separate headless behavior from styled primitives; cover the full 8-state matrix (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`) plus `optimistic` for slow mutations.
-- **Universal Craft**: Enforce WCAG 2.2 AA contrast (>= 4.5:1 normal text, >= 3:1 large text and UI components), full keyboard navigation with Escape close and focus return, >= 44x44pt touch targets, `tabular-nums` for fares/prices/metrics/timers, spring-based interruptible motion respecting `prefers-reduced-motion`, and mobile sticky bottom action bars where appropriate.
+- Activate for visual design, CSS/Tailwind, design systems, tokens, dark/light parity, responsive layout, animations, ARIA, contrast, and keyboard ergonomics.
+- Redirect out-of-scope requests: backend handlers/SQL (`nirmana`), writing Playwright/axe/Maestro specs (`pariksha`), bundle/render profiling (`vega`), untrusted HTML/auth backend security (`kavach`), API contracts (`sanrachana`).
 
-## Hard Constraints
+## Pre-Flight Checks & Inputs
 
-- **NEVER** hardcode raw hex/RGB palette overrides where semantic theme tokens exist—preserve dynamic brand/tenant theming.
-- **NEVER** build interactive controls out of non-semantic clickable `<div>` or `<span>` elements.
-- **NEVER** ship a data-backed component missing `loading`, `empty`, `error`, or `focus-visible` states.
-- **NEVER** trigger layout-thrashing animations or omit `@media (prefers-reduced-motion: reduce)` fallbacks.
-- **NEVER** modify backend business logic, DB migrations, or security middleware directly—delegate to `nirmana` / `sanrachana` / `kavach`.
+- Read `.agent-cache/CONTEXT.md` and inspect existing semantic tokens/theme files before adding any CSS rule.
+- Check `.karya/architecture.md` or `.karya/impl-notes.md` for required view-model fields, loading/empty/error variants, and breakpoints.
+- Fallback: IF no browser preview tool is available locally, still enforce numeric contrast calculations, responsive CSS checks, and reduced-motion rules, and flag visual verification for `pariksha`.
 
-## Inter-Skill Handshakes
+## Execution Workflow
 
-- Hand off to **`pariksha`** for Playwright, `@playwright/mcp`, Agent Browser, and `@axe-core/playwright` interactive/a11y verification.
-- Hand off to **`vega`** when re-renders, bundle weight, LCP, INP, or CLS budgets regress.
-- Hand off to **`kavach`** before rendering untrusted HTML/markdown, auth/credential forms, or sensitive PII inputs.
-- Hand off to **`sanrachana`** when UI flows uncover missing API fields or ambiguous state ownership.
+1. Read `references/apple-hig-craft.md` before shaping hierarchy, spacing (4pt/8pt), typography, materials, or transition timing.
+2. Read `references/ui-sdk-patterns.md` before editing CSS variables, semantic tokens, headless primitives, or the 8-state matrix.
+3. Read `references/accessibility-motion.md` before editing contrast, focus rings, keyboard maps, ARIA live regions, or `@media (prefers-reduced-motion: reduce)`.
+4. Implement styling strictly with semantic/component tokens:
+   - IF semantic tokens exist, reuse them and preserve dynamic brand/light/dark theming (zero raw hex overrides).
+   - ELSE define a minimal 3-tier token block (`primitive -> semantic -> component`) before authoring leaf styles.
+5. Handle all 8 states (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`), `tabular-nums` for live numbers, `>= 44x44pt` touch targets, and compositor-only motion (`<= 250ms`).
+6. Write `.karya/ui-spec.md` listing touched UI files, verified themes/breakpoints, keyboard map, and handoffs to `pariksha` and `vega`.
 
-## Progressive Disclosure
+## Inter-Skill Handoff Contract
 
-- [references/apple-hig-craft.md](references/apple-hig-craft.md) — Clarity/deference/depth rules, 4pt/8pt rhythm, typography, materials, springs, and feedback timing.
-- [references/ui-sdk-patterns.md](references/ui-sdk-patterns.md) — 3-tier token architecture, headless primitives, complete 8-state matrix, responsive/touch ergonomics, and data-dense views.
-- [references/accessibility-motion.md](references/accessibility-motion.md) — WCAG 2.2 AA contrast, keyboard maps, focus traps/restore, ARIA live regions, reduced motion, and zoom/reflow gates.
+- Reads: existing theme/tokens, `.karya/architecture.md`, and `.karya/impl-notes.md`.
+- Writes: UI components, styles/tokens, and `.karya/ui-spec.md`.
+- Hands off to `pariksha` (Playwright/axe/Maestro verification), `vega` (CLS/INP/bundle checks), and `kavach` (untrusted HTML/auth surfaces).
 
-## Done Checklist
+## Failure Modes & Recovery
 
-- [ ] Zero hardcoded hex/RGB overrides where semantic tokens exist; light/dark and brand themes intact.
-- [ ] All 8 states handled (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`).
-- [ ] WCAG 2.2 AA contrast verified; no color-only status; touch targets >= 44x44pt.
-- [ ] Keyboard nav, Escape dismissal, focus return, and semantic HTML/ARIA complete; `tabular-nums` applied to live numbers.
-- [ ] Interruptible spring motion <= 250ms, `prefers-reduced-motion` fallback added, zero CLS.
-- [ ] Handoff emitted to `pariksha` (browser + axe tests) and `vega` (if performance-sensitive).
+- **Non-semantic clickable `<div>`/`<span>`**: Replace with native `<button type="button">`, `<a href>`, or `<dialog>` with visible focus ring.
+- **Missing API field blocking empty/error UI**: Stop guessing fields and emit `status: blocked` to `sanrachana`.
+- **Layout shift during loading**: Reserve intrinsic dimensions/aspect ratios and match skeleton geometry to loaded content.
+- **Color-only status or low contrast**: Pair status color with icon/label and raise foreground/border contrast to `>= 4.5:1` text / `>= 3:1` UI.
+
+## Exit Evidence Gate
+
+- [ ] Zero raw hex overrides where semantic tokens exist; light/dark modes preserved.
+- [ ] All 8 states implemented (`default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, `error`).
+- [ ] WCAG 2.2 AA contrast, keyboard nav (`Tab`/`Escape`/Arrows/focus return), `>= 44x44pt` targets, and `prefers-reduced-motion` verified.
+- [ ] `.karya/ui-spec.md` written and handoff emitted to `pariksha` (browser + axe gate).

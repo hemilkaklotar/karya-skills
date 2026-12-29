@@ -331,9 +331,62 @@ def link_skills(name_to_dir: dict[str, Path], target_dir: Path) -> tuple[int, in
     return linked, copied, unchanged
 
 
+def install_routing_files(root: Path, target_dir: Path) -> list[str]:
+    """Copy always-loaded routing templates into target_dir."""
+    routing_dir = root / "routing"
+    if not routing_dir.is_dir():
+        raise FileNotFoundError(f"Routing directory not found: {routing_dir}")
+
+    installed: list[str] = []
+    target_dir.mkdir(parents=True, exist_ok=True)
+
+    agents_src = routing_dir / "AGENTS.snippet.md"
+    if agents_src.is_file():
+        agents_dst = target_dir / "AGENTS.karya-skills.md"
+        shutil.copy2(agents_src, agents_dst)
+        installed.append(str(agents_dst))
+
+    cursor_src = routing_dir / "karya-skills.mdc"
+    if cursor_src.is_file():
+        cursor_dir = target_dir / ".cursor" / "rules"
+        cursor_dir.mkdir(parents=True, exist_ok=True)
+        cursor_dst = cursor_dir / "karya-skills.mdc"
+        shutil.copy2(cursor_src, cursor_dst)
+        installed.append(str(cursor_dst))
+
+    return installed
+
+
+def install_claude_hook(root: Path, target_dir: Path) -> list[str]:
+    """Copy Claude Code UserPromptSubmit hook script, rules, and settings snippet."""
+    hook_src = root / "routing" / "claude-hook"
+    if not hook_src.is_dir():
+        raise FileNotFoundError(f"Claude hook directory not found: {hook_src}")
+
+    hooks_dir = target_dir / "hooks"
+    hooks_dir.mkdir(parents=True, exist_ok=True)
+    installed: list[str] = []
+
+    for fname in ("skill-activation-prompt.py", "skill-rules.json"):
+        src = hook_src / fname
+        if not src.is_file():
+            raise FileNotFoundError(f"Missing hook file: {src}")
+        dst = hooks_dir / fname
+        shutil.copy2(src, dst)
+        installed.append(str(dst))
+
+    snippet_src = hook_src / "settings.snippet.json"
+    if snippet_src.is_file():
+        snippet_dst = hooks_dir / "settings.snippet.json"
+        shutil.copy2(snippet_src, snippet_dst)
+        installed.append(str(snippet_dst))
+
+    return installed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Scan skills, regenerate skills-manifest.json, and optionally link/export skills."
+        description="Scan skills, regenerate skills-manifest.json, link skills, and install routing helpers."
     )
     parser.add_argument("--skills-dir", default="skills", help="Primary skills directory (default: skills).")
     parser.add_argument(
@@ -351,6 +404,18 @@ def main() -> int:
         "--link-to",
         default=None,
         help="Optional agent discovery directory to symlink/copy discovered skills into.",
+    )
+    parser.add_argument(
+        "--install-routing",
+        default=None,
+        metavar="DIR",
+        help="Copy always-loaded AGENTS snippet and Cursor .mdc rule into DIR.",
+    )
+    parser.add_argument(
+        "--install-claude-hook",
+        default=None,
+        metavar="CLAUDE_DIR",
+        help="Copy Claude Code UserPromptSubmit hook files into CLAUDE_DIR/hooks/ (e.g., ~/.claude).",
     )
     args = parser.parse_args()
 
@@ -381,7 +446,7 @@ def main() -> int:
         print("[SYNC] graph integrity: 0 missing links")
 
     if args.link_to:
-        target_dir = Path(args.link_to)
+        target_dir = Path(args.link_to).expanduser()
         if not target_dir.is_absolute():
             target_dir = root / target_dir
         linked, copied, unchanged = link_skills(name_to_dir, target_dir.resolve())
@@ -389,6 +454,29 @@ def main() -> int:
             f"[LINK] target={_display_path(target_dir, root)} "
             f"linked={linked} copied={copied} unchanged={unchanged}"
         )
+
+    if args.install_routing:
+        routing_target = Path(args.install_routing).expanduser()
+        if not routing_target.is_absolute():
+            routing_target = root / routing_target
+        try:
+            files = install_routing_files(root, routing_target.resolve())
+        except FileNotFoundError as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 1
+        print(f"[ROUTING] installed {len(files)} file(s): {', '.join(files)}")
+
+    if args.install_claude_hook:
+        hook_target = Path(args.install_claude_hook).expanduser()
+        if not hook_target.is_absolute():
+            hook_target = root / hook_target
+        try:
+            files = install_claude_hook(root, hook_target.resolve())
+        except FileNotFoundError as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 1
+        print(f"[HOOK] installed {len(files)} file(s): {', '.join(files)}")
+        print("[HOOK] merge hooks/settings.snippet.json into settings.json to activate UserPromptSubmit.")
 
     return 0
 

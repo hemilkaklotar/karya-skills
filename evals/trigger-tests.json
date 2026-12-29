@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "tests": [
+    { "id": "samnvaya-pos-1", "kind": "positive", "prompt": "Plan and build an end-to-end invoicing feature spanning backend API, database, React UI, tests, and deploy.", "expected": ["samnvaya"], "forbidden": [] },
+    { "id": "samnvaya-pos-2", "kind": "positive", "prompt": "Coordinate parallel agents with non-overlapping file locks to ship user auth across backend and frontend.", "expected": ["samnvaya"], "forbidden": [] },
+    { "id": "samnvaya-pos-3", "kind": "positive", "prompt": "Break down this big multi-step roadmap task and orchestrate the handoff sequence from idea to prod.", "expected": ["samnvaya"], "forbidden": [] },
+    { "id": "samnvaya-neg-1", "kind": "negative", "prompt": "Just fix a typo in README.md and change color of one button.", "expected": [], "forbidden": ["samnvaya"] },
+    { "id": "samnvaya-neg-2", "kind": "negative", "prompt": "Hey, thanks!", "expected": [], "forbidden": ["samnvaya"] },
+
+    { "id": "smriti-pos-1", "kind": "positive", "prompt": "Map out this repository so we know the entry points and modules before starting a new session.", "expected": ["smriti"], "forbidden": [] },
+    { "id": "smriti-pos-2", "kind": "positive", "prompt": "Where is token verification defined and imported across this codebase?", "expected": ["smriti"], "forbidden": [] },
+    { "id": "smriti-pos-3", "kind": "positive", "prompt": "Refresh our repomap.json and CONTEXT.md after the big rename.", "expected": ["smriti"], "forbidden": [] },
+    { "id": "smriti-neg-1", "kind": "negative", "prompt": "Search the web to find a missing agent skill for Terraform.", "expected": [], "forbidden": ["smriti"] },
+    { "id": "smriti-neg-2", "kind": "negative", "prompt": "Scaffold a brand-new FastAPI repo from scratch with strict tooling.", "expected": [], "forbidden": ["smriti"] },
+
+    { "id": "anveshana-pos-1", "kind": "positive", "prompt": "Find and compare 3 agent skills on skills.sh for Cloudflare Workers D1.", "expected": ["anveshana"], "forbidden": [] },
+    { "id": "anveshana-pos-2", "kind": "positive", "prompt": "We lack a matching skill for Stripe webhooks; search official repos and auto-wire the best audited skill.", "expected": ["anveshana"], "forbidden": [] },
+    { "id": "anveshana-pos-3", "kind": "positive", "prompt": "Benchmark candidate agent skills and install the safest one into skills-manifest.json.", "expected": ["anveshana"], "forbidden": [] },
+    { "id": "anveshana-neg-1", "kind": "negative", "prompt": "Run npm outdated and cargo audit to upgrade vulnerable packages.", "expected": [], "forbidden": ["anveshana"] },
+    { "id": "anveshana-neg-2", "kind": "negative", "prompt": "Map out the existing repository structure and generate CONTEXT.md.", "expected": [], "forbidden": ["anveshana"] },
+
+    { "id": "arambha-pos-1", "kind": "positive", "prompt": "Bootstrap a brand-new pnpm TypeScript monorepo from scratch with strict tsconfig and git hooks.", "expected": ["arambha"], "forbidden": [] },
+    { "id": "arambha-pos-2", "kind": "positive", "prompt": "Start a new FastAPI service with uv, ruff, pytest, .env.example, and starter CI.", "expected": ["arambha"], "forbidden": [] },
+    { "id": "arambha-pos-3", "kind": "positive", "prompt": "Spin up a fresh Rust CLI repo zero-to-one with cargo clippy and lockfile.", "expected": ["arambha"], "forbidden": [] },
+    { "id": "arambha-neg-1", "kind": "negative", "prompt": "Add an endpoint to the existing API service for exporting CSVs.", "expected": [], "forbidden": ["arambha"] },
+    { "id": "arambha-neg-2", "kind": "negative", "prompt": "Set up a production rollback runbook and SLO alerts for our live service.", "expected": [], "forbidden": ["arambha"] },
+
+    { "id": "sanrachana-pos-1", "kind": "positive", "prompt": "Design the vertical-slice architecture and module boundaries for our billing system before coding.", "expected": ["sanrachana"], "forbidden": [] },
+    { "id": "sanrachana-pos-2", "kind": "positive", "prompt": "Draft the OpenAPI contract and database schema for multi-tenant teams.", "expected": ["sanrachana"], "forbidden": [] },
+    { "id": "sanrachana-pos-3", "kind": "positive", "prompt": "Write a 1-page ADR comparing SQLite vs Postgres and fix circular dependency boundaries.", "expected": ["sanrachana"], "forbidden": [] },
+    { "id": "sanrachana-neg-1", "kind": "negative", "prompt": "Fix the button spacing and Tailwind dark mode contrast on the settings page.", "expected": [], "forbidden": ["sanrachana"] },
+    { "id": "sanrachana-neg-2", "kind": "negative", "prompt": "Run EXPLAIN QUERY PLAN on this slow query and add a missing index.", "expected": [], "forbidden": ["sanrachana"] },
+
+    { "id": "nirmana-pos-1", "kind": "positive", "prompt": "Implement the POST /orders endpoint with idempotent database migration and error handling.", "expected": ["nirmana"], "forbidden": [] },
+    { "id": "nirmana-pos-2", "kind": "positive", "prompt": "Debug and fix the race condition causing our webhook handler to return 500.", "expected": ["nirmana"], "forbidden": [] },
+    { "id": "nirmana-pos-3", "kind": "positive", "prompt": "Add a background cron worker that retries failed invoice deliveries with timeouts.", "expected": ["nirmana"], "forbidden": [] },
+    { "id": "nirmana-neg-1", "kind": "negative", "prompt": "Polish the modal animation, responsive mobile layout, and dark mode CSS tokens.", "expected": [], "forbidden": ["nirmana"] },
+    { "id": "nirmana-neg-2", "kind": "negative", "prompt": "Delete dead code and split this oversized file without changing behavior.", "expected": [], "forbidden": ["nirmana"] },
+
+    { "id": "sarvocchata-pos-1", "kind": "positive", "prompt": "The checkout card looks cramped and cuts off on mobile; fix the Tailwind layout and spacing.", "expected": ["sarvocchata"], "forbidden": [] },
+    { "id": "sarvocchata-pos-2", "kind": "positive", "prompt": "Add dark mode semantic design tokens, loading skeletons, and empty states to the dashboard UI.", "expected": ["sarvocchata"], "forbidden": [] },
+    { "id": "sarvocchata-pos-3", "kind": "positive", "prompt": "Improve WCAG color contrast, focus rings, keyboard nav, and prefers-reduced-motion animations.", "expected": ["sarvocchata"], "forbidden": [] },
+    { "id": "sarvocchata-neg-1", "kind": "negative", "prompt": "Write a Playwright E2E test and run @axe-core/playwright against checkout.", "expected": [], "forbidden": ["sarvocchata"] },
+    { "id": "sarvocchata-neg-2", "kind": "negative", "prompt": "Fix the SQL database migration and webhook handler returning 500.", "expected": [], "forbidden": ["sarvocchata"] },
+
+    { "id": "pariksha-pos-1", "kind": "positive", "prompt": "Write a failing TDD unit test in Vitest first to reproduce the discount bug.", "expected": ["pariksha"], "forbidden": [] },
+    { "id": "pariksha-pos-2", "kind": "positive", "prompt": "Run Playwright E2E tests and @axe-core/playwright accessibility checks on the login modal.", "expected": ["pariksha"], "forbidden": [] },
+    { "id": "pariksha-pos-3", "kind": "positive", "prompt": "Fix the flaky pytest suite by removing sleep calls and add a Maestro mobile smoke flow.", "expected": ["pariksha"], "forbidden": [] },
+    { "id": "pariksha-neg-1", "kind": "negative", "prompt": "Run Trivy and Gitleaks to check for CVEs and leaked API keys.", "expected": [], "forbidden": ["pariksha"] },
+    { "id": "pariksha-neg-2", "kind": "negative", "prompt": "Set up a staged rollout and rollback runbook for production.", "expected": [], "forbidden": ["pariksha"] },
+
+    { "id": "kavach-pos-1", "kind": "positive", "prompt": "Run Trivy, OSV-Scanner, Gitleaks, and Semgrep to check for CVEs and leaked secrets.", "expected": ["kavach"], "forbidden": [] },
+    { "id": "kavach-pos-2", "kind": "positive", "prompt": "Audit outdated dependencies, upgrade vulnerable packages, and pin GitHub Actions to commit SHAs.", "expected": ["kavach"], "forbidden": [] },
+    { "id": "kavach-pos-3", "kind": "positive", "prompt": "Review our CORS, CSP, and authz headers against OWASP and generate a CycloneDX SBOM.", "expected": ["kavach"], "forbidden": [] },
+    { "id": "kavach-neg-1", "kind": "negative", "prompt": "Find and compare external agent skills on skills.sh for Supabase.", "expected": [], "forbidden": ["kavach"] },
+    { "id": "kavach-neg-2", "kind": "negative", "prompt": "Speed up the slow query and cut our JS bundle bloat.", "expected": [], "forbidden": ["kavach"] },
+
+    { "id": "vega-pos-1", "kind": "positive", "prompt": "Our landing page LCP is 4.2s and CLS jumps; check Core Web Vitals and shrink the JS bundle size.", "expected": ["vega"], "forbidden": [] },
+    { "id": "vega-pos-2", "kind": "positive", "prompt": "Fix the N+1 SQL query using EXPLAIN QUERY PLAN and switch from offset to cursor pagination.", "expected": ["vega"], "forbidden": [] },
+    { "id": "vega-pos-3", "kind": "positive", "prompt": "Diagnose mobile scroll jank, dropped frames, and high p95 API latency.", "expected": ["vega"], "forbidden": [] },
+    { "id": "vega-neg-1", "kind": "negative", "prompt": "Remove unused exports and dead code with knip without changing behavior.", "expected": [], "forbidden": ["vega"] },
+    { "id": "vega-neg-2", "kind": "negative", "prompt": "Check our lockfiles for CVEs with Trivy and scan git history with Gitleaks.", "expected": [], "forbidden": ["vega"] },
+
+    { "id": "shuddhi-pos-1", "kind": "positive", "prompt": "Clean up dead code, unused exports, and orphan dependencies using knip and vulture.", "expected": ["shuddhi"], "forbidden": [] },
+    { "id": "shuddhi-pos-2", "kind": "positive", "prompt": "Split this huge 1000-line file and flatten deep nesting while keeping behavior unchanged.", "expected": ["shuddhi"], "forbidden": [] },
+    { "id": "shuddhi-pos-3", "kind": "positive", "prompt": "Refactor this spaghetti module to deduplicate repeated code after the third copy.", "expected": ["shuddhi"], "forbidden": [] },
+    { "id": "shuddhi-neg-1", "kind": "negative", "prompt": "Implement a new webhook endpoint and fix the 500 bug.", "expected": [], "forbidden": ["shuddhi"] },
+    { "id": "shuddhi-neg-2", "kind": "negative", "prompt": "Fix the slow query and reduce JS bundle size.", "expected": [], "forbidden": ["shuddhi"] },
+
+    { "id": "pravaha-pos-1", "kind": "positive", "prompt": "Create a GitHub Actions CI/CD workflow to deploy preview environments and promote to production.", "expected": ["pravaha"], "forbidden": [] },
+    { "id": "pravaha-pos-2", "kind": "positive", "prompt": "Add /health and /ready endpoints, structured logs, SLO alerts, and a one-command rollback runbook.", "expected": ["pravaha"], "forbidden": [] },
+    { "id": "pravaha-pos-3", "kind": "positive", "prompt": "Automate Android APK release signing with staged rollout and post-deploy smoke checks.", "expected": ["pravaha"], "forbidden": [] },
+    { "id": "pravaha-neg-1", "kind": "negative", "prompt": "Bootstrap a brand-new repo from scratch with starter CI and .env.example.", "expected": [], "forbidden": ["pravaha"] },
+    { "id": "pravaha-neg-2", "kind": "negative", "prompt": "Run Trivy and Semgrep to audit CVEs and pin GitHub Actions to commit SHAs.", "expected": [], "forbidden": ["pravaha"] },
+
+    { "id": "multi-1", "kind": "multi", "prompt": "Orchestrate building a new billing feature end-to-end: design the database schema, implement the API route, style the Tailwind UI, and run Playwright tests.", "expected": ["samnvaya", "sanrachana", "nirmana", "pariksha"], "forbidden": [] },
+    { "id": "multi-2", "kind": "multi", "prompt": "Map out the repo first, then check if we have a missing skill for Drizzle ORM on skills.sh.", "expected": ["smriti", "anveshana"], "forbidden": [] },
+    { "id": "multi-3", "kind": "multi", "prompt": "Audit our outdated dependencies with Trivy and Gitleaks, then deploy to production with a rollback plan.", "expected": ["kavach", "pravaha"], "forbidden": [] },
+    { "id": "multi-4", "kind": "multi", "prompt": "Fix the slow N+1 SQL query and also refactor dead code using knip? Wait — first optimize LCP and cursor pagination, then run pytest.", "expected": ["vega", "pariksha"], "forbidden": [] },
+    { "id": "multi-5", "kind": "multi", "prompt": "Style the responsive drawer with dark mode tokens and then run Playwright with @axe-core/playwright.", "expected": ["sarvocchata", "pariksha"], "forbidden": [] },
+    { "id": "multi-6", "kind": "multi", "prompt": "Start a brand-new project with Next.js from scratch and design the vertical-slice architecture and ADR.", "expected": ["arambha", "sanrachana"], "forbidden": [] }
+  ]
+}

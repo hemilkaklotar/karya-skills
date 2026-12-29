@@ -1,26 +1,31 @@
 ---
 name: nirmana
 description: >
-  Writes minimal, strictly typed, production-ready backend, CLI, data-layer, and
-  business-logic implementations aligned with sanrachana contracts and pariksha
-  TDD loops. Activate when implementing features, API endpoints, database
-  migrations, background jobs, or root-cause bug fixes.
+  Implements backend code, API endpoints, server handlers, CLI commands,
+  business logic, database migrations, background jobs, and root-cause bug
+  fixes with strict typing and atomic diffs. Use whenever the user asks to
+  write or fix an endpoint, add business logic, create a SQL or DB migration,
+  build a worker/webhook/cron job, fix a 500 error, race condition, or runtime
+  bug in an existing codebase. Do NOT use for CSS/Tailwind/UI styling or WCAG
+  layout work, writing standalone test suites, dependency CVE audits,
+  behavior-preserving refactors, or CI/CD deployment workflows.
 license: MIT
 compatibility: Compatible with Agent Skills (agentskills.io) coding agents and multi-agent swarms.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   stage: "05-implement"
   swarm_role: "fullstack-implementer"
   triggers:
-    - "implementing backend APIs, domain logic, CLI tools, or jobs"
-    - "writing safe database migrations and repository adapters"
-    - "fixing bugs with minimal root-cause patches"
+    - "implementing backend APIs, domain logic, CLI tools, or background jobs"
+    - "writing safe idempotent database migrations and repository adapters"
+    - "debugging and fixing root-cause backend or runtime bugs"
   consumes:
-    - "boundary contracts and slice plan from sanrachana"
+    - ".karya/architecture.md (boundary contracts)"
     - "failing test contract from pariksha"
+    - ".agent-cache/CONTEXT.md"
   produces:
-    - "atomic, strictly typed production code and migrations"
-    - "handoff ready for pariksha, kavach, and smriti refresh"
+    - "atomic strictly typed production code and migrations"
+    - ".karya/impl-notes.md"
   connects_to:
     - "samnvaya"
     - "smriti"
@@ -31,37 +36,48 @@ metadata:
     - "shuddhi"
 ---
 
-# Nirmana — Core Implementation
+# Nirmana — Backend, Data & Logic Implementation
 
-Ship the smallest, cleanest, strictly typed implementation that turns failing `pariksha` contracts green without widening scope.
+Deliver the smallest, strictly typed, production-ready code change that satisfies boundary contracts and turns failing `pariksha` tests green.
 
-## Implementation Workflow
+## When to Activate & Scope Boundaries
 
-1. **Read Contracts First**: Load `sanrachana` boundary schemas and the targeted files identified by `smriti`. Confirm owned `files_locked` do not collide with `sarvocchata`.
-2. **Start With a Proof Slice**: For unfamiliar SDKs or risky integrations, validate one thin end-to-end path before fanning out across multiple files.
-3. **Make Atomic Diffs**: Change only what the requirement demands—keep bug fixes separate from opportunistic refactors (defer cleanup to `shuddhi`).
-4. **Enforce Strict Typing & Errors**:
-   - Zero `any`, raw unchecked casts, or suppressed compiler warnings.
-   - Validate inputs at boundaries; fail with explicit structured errors and preserve contextual causes.
-   - Zero empty `catch` blocks or silent fallback values that mask broken invariants.
-5. **Write Safe Data Changes**: Author idempotent, reversible migrations with explicit constraints, foreign keys, and indexes on hot lookup columns.
-6. **Verify & Refresh**: Run typecheck, lint, and targeted tests; delegate interactive/E2E verification to `pariksha`, security/dependency review to `kavach`, and refresh `smriti` when adding or moving modules.
+- Activate for API routes, domain logic, CLI flags, webhooks, workers, DB migrations, and root-cause bug fixes.
+- Redirect out-of-scope requests: UI/CSS/Tailwind/HIG/a11y (`sarvocchata`), test suite creation (`pariksha`), CVE/secret audits (`kavach`), pure cleanup/renames (`shuddhi`), deploy automation (`pravaha`), architecture ADRs (`sanrachana`).
 
-## Hard Constraints
+## Pre-Flight Checks & Inputs
 
-- **NEVER** edit UI styling, design tokens, or accessibility semantics owned by `sarvocchata`—emit a handoff with updated view-model types instead.
-- **NEVER** bypass authorization checks, parameterize SQL via string interpolation, or hardcode secrets/tokens.
-- **NEVER** weaken linter, compiler, or test assertions to force a green build.
-- **NEVER** commit debug prints, commented-out dead code, or untracked temporary fixtures.
+- Read `.agent-cache/CONTEXT.md`, `.karya/architecture.md` (if present), and the failing test contract from `pariksha`.
+- Confirm claimed `files_locked` do not overlap active `sarvocchata` UI files.
+- Fallback: IF no failing reproduction test exists for a bug fix or new domain branch, request or write the minimal failing check via `pariksha` first before editing production logic.
 
-## Progressive Disclosure
+## Execution Workflow
 
-- [references/implementation-standards.md](references/implementation-standards.md) — Contract-first coding loop, typed error-boundary rules, idempotent migration checklist, and safe concurrency/timeout patterns.
+1. Read `references/implementation-standards.md` before coding handlers, outbound calls, error boundaries, or SQL migrations.
+2. Validate unknown assumptions early:
+   - IF integrating a new external API, webhook, or runtime primitive, verify payload shape and error codes in an isolated smoke slice first.
+   - ELSE implement pure domain logic first and wire thin I/O adapters second.
+3. Enforce strict typing and safe I/O: zero `any`/unsafe casts, parameterized SQL only, runtime boundary validation, explicit timeouts, server-side pagination caps, and structured errors (no silent catches).
+4. For schema changes, author additive expand-migrate-contract migrations with `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY`, and lookup indexes.
+5. Keep the diff strictly atomic (defer unrelated cleanup to `shuddhi`).
+6. Run strict typecheck, lint, and targeted tests; record exact commands, changed view-model shapes, and migration notes in `.karya/impl-notes.md`.
 
-## Done Checklist
+## Inter-Skill Handoff Contract
 
-- [ ] Diff is minimal, atomic, and strictly inside `files_locked`.
-- [ ] Strict typecheck, lint, and targeted unit/integration tests pass.
-- [ ] Errors return explicit actionable structures; zero silent catches or swallowed failures.
-- [ ] Migrations are idempotent, indexed, and forward/rollback safe.
-- [ ] Handoff emitted to `pariksha` (verification), `kavach` (if deps/auth/SQL changed), and `smriti` (if files added/moved).
+- Reads: `.karya/architecture.md`, `pariksha` failing test paths, and targeted source files from `.agent-cache/repomap.json`.
+- Writes: production source files, idempotent migrations, and `.karya/impl-notes.md`.
+- Hands off to `pariksha` (verification), `kavach` (when auth, SQL, crypto, or deps changed), and `smriti` (when files were added or moved).
+
+## Failure Modes & Recovery
+
+- **Missing API field or ambiguous contract**: Pause coding and emit `status: blocked` to `sanrachana` instead of inventing field names.
+- **Unrelated test breaks after edit**: Fix the root cause in the current slice—never loosen assertions, add skips, or silence compiler warnings.
+- **SQL injection risk or unbounded list query**: Replace interpolation with bound parameters and enforce a capped `LIMIT` / cursor.
+- **Debug leftovers**: Remove temporary print statements and scratch fixtures before marking `ready`.
+
+## Exit Evidence Gate
+
+- [ ] Diff is atomic and confined to `files_locked` with zero UI/style edits.
+- [ ] Strict typecheck, lint, and targeted unit/integration tests pass with recorded exit code `0`.
+- [ ] Zero silent catches, unsafe casts, hardcoded secrets, or unparameterized SQL.
+- [ ] `.karya/impl-notes.md` records commands run, migration safety, and downstream handoffs (`pariksha` / `kavach` / `smriti`).

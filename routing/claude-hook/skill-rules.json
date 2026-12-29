@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0.0",
+  "max_suggestions": 5,
+  "global_exclude_patterns": [
+    "^\\s*(?:hi|hello|hey|thanks|thank you|ok|okay|bye|cool|great|yes|no)[!.?\\s]*$",
+    "\\b(?:weather|recipe|joke|poem|translate this sentence|capital of)\\b"
+  ],
+  "skills": [
+    {
+      "name": "samnvaya",
+      "stage": "00-orchestrate",
+      "priority": 10,
+      "min_score": 3,
+      "strong_patterns": [
+        "\\b(?:orchestrate|coordinate|swarm|multi[- ]step|end[- ]to[- ]end|full lifecycle|parallel (?:lanes|agents|wave))\\b",
+        "\\b(?:from idea to (?:deploy|prod|production)|plan and (?:build|ship|implement))\\b",
+        "\\b(?:build|ship|deliver).{0,40}\\b(?:backend|api|database|db)\\b.{0,40}\\b(?:ui|frontend|page|screen)\\b"
+      ],
+      "patterns": [
+        "\\b(?:build|create|ship).{0,35}\\b(?:and test|and deploy|with tests and security)\\b",
+        "\\b(?:multiple skills|skills-manifest|handoff|file lock)\\b",
+        "\\b(?:break down|route this).{0,25}\\b(?:task|feature|project)\\b"
+      ],
+      "keywords": [
+        "samnvaya",
+        "orchestrator",
+        "workflow",
+        "roadmap",
+        "end-to-end"
+      ],
+      "exclude_patterns": [
+        "\\b(?:just|only)\\s+(?:rename|delete|format|fix typo|change color|center a button)\\b"
+      ]
+    },
+    {
+      "name": "smriti",
+      "stage": "01-index",
+      "priority": 20,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:repomap|repo[- ]map|hash[- ]?map|context\\.md|cold[- ]start)\\b",
+        "\\b(?:index|map out).{0,25}\\b(?:repo|repository|codebase|project)\\b",
+        "\\b(?:orient|catch up|overview of).{0,25}\\b(?:repo|repository|codebase)\\b",
+        "\\bwhere (?:is|are).{0,30}\\b(?:defined|located|handled|implemented|imported)\\b"
+      ],
+      "patterns": [
+        "\\b(?:refresh|rebuild|update).{0,20}\\b(?:context|index|map)\\b",
+        "\\b(?:build_repomap|sha[- ]?256 index|symbol map)\\b",
+        "\\b(?:avoid re-reading|new (?:thread|session) context)\\b",
+        "\\bwhat(?:'s| is) the structure of (?:this|the) (?:repo|codebase)\\b"
+      ],
+      "keywords": [
+        "smriti",
+        "repomap",
+        "symbols",
+        "entry points"
+      ],
+      "exclude_patterns": [
+        "\\b(?:search the web|find (?:a |new )?(?:external )?skill|skills\\.sh|scaffold|bootstrap|brand[- ]new repo|from scratch)\\b",
+        "\\b(?:refactor|split|dead code|unused export|delete unused)\\b",
+        "\\b(?:design architecture|adr|database schema)\\b"
+      ]
+    },
+    {
+      "name": "anveshana",
+      "stage": "02-discover",
+      "priority": 20,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:find|search|discover|compare|benchmark|install|vet|audit).{0,30}\\b(?:agent )?skills?\\b",
+        "\\b(?:missing|no matching|lack(?:s|ing) a).{0,20}\\bskill\\b",
+        "\\b(?:skills\\.sh|agentskills\\.io|anthropics/skills|openai/skills|vercel-labs/skills)\\b",
+        "\\b(?:sync_skills|auto[- ]wire|install.{0,20}plugin skill)\\b"
+      ],
+      "patterns": [
+        "\\b(?:skill registry|candidate skill|peer skill|owasp agentic skills)\\b",
+        "\\b(?:is there a skill for|do we have a skill for)\\b"
+      ],
+      "keywords": [
+        "anveshana",
+        "skills-manifest"
+      ],
+      "exclude_patterns": [
+        "\\b(?:npm outdated|pnpm outdated|pip-audit|cargo audit|upgrade (?:react|packages|dependencies)|cve|gitleaks|trivy)\\b",
+        "\\b(?:index|map out).{0,20}\\b(?:repo|codebase)\\b"
+      ]
+    },
+    {
+      "name": "arambha",
+      "stage": "03-bootstrap",
+      "priority": 25,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:scaffold|bootstrap|initialize|init|spin up|start).{0,30}\\b(?:new|brand[- ]new|fresh|empty)\\s+(?:project|repo|repository|app|api|cli|package|monorepo|service)\\b",
+        "\\b(?:new|brand[- ]new)\\s+(?:project|repo|monorepo|app|api|cli)\\b.{0,25}\\b(?:from scratch|setup|starter)\\b",
+        "\\bzero[- ]to[- ]one\\b",
+        "\\bset up (?:a )?(?:new )?(?:monorepo|pnpm workspace|uv project|cargo workspace|gradle catalog)\\b"
+      ],
+      "patterns": [
+        "\\b(?:starter ci|initial git hooks|\\.env\\.example|strict tsconfig|biome setup|lefthook)\\b",
+        "\\bset up tooling (?:for|on) (?:a )?new\\b",
+        "\\bcreate a new (?:fastapi|next\\.js|rust|kotlin|react|node) (?:app|api|project|repo)\\b"
+      ],
+      "keywords": [
+        "arambha",
+        "scaffold",
+        "bootstrap",
+        "starter"
+      ],
+      "exclude_patterns": [
+        "\\b(?:add (?:an? )?endpoint|add (?:a )?feature|fix (?:the )?bug|existing (?:api|service|app))\\b",
+        "\\b(?:production deploy|rollback|slo alert|github pages deploy|release notes|changelog)\\b",
+        "\\b(?:refactor|dead code|split.{0,15}file)\\b",
+        "\\b(?:architecture|adr|vertical slice|module boundary)\\b"
+      ]
+    },
+    {
+      "name": "sanrachana",
+      "stage": "04-architect",
+      "priority": 30,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:design|plan|define|sketch|draft).{0,30}\\b(?:architecture|module boundaries|vertical slice|system design|api contract|schema contract|data model|database schema|erd|adr)\\b",
+        "\\b(?:architecture decision record|1[- ]page adr|write an adr|create an adr)\\b",
+        "\\b(?:boundary contract|openapi contract|state machine design|circular dependency|decouple modules|module coupling)\\b"
+      ],
+      "patterns": [
+        "\\b(?:how should (?:i|we) structure|folder structure|layering|monolith vs|service boundary)\\b",
+        "\\b(?:zod|pydantic|json schema|openapi).{0,20}\\bcontract\\b",
+        "\\b(?:table schema|schema design|foreign key design|normalize schema)\\b"
+      ],
+      "keywords": [
+        "sanrachana",
+        "architecture",
+        "adr",
+        "boundaries"
+      ],
+      "exclude_patterns": [
+        "\\b(?:css|tailwind|dark mode|button|animation|wcag|hover state|spacing)\\b",
+        "\\b(?:scaffold|from scratch|bootstrap)\\b",
+        "\\b(?:slow query|explain query plan|lcp|inp|cls|bundle size)\\b",
+        "\\b(?:implement the endpoint|write the handler|fix the bug|dead code|remove unused)\\b"
+      ]
+    },
+    {
+      "name": "nirmana",
+      "stage": "05-implement",
+      "priority": 35,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:implement|write|add|build|code|create|fix).{0,30}\\b(?:endpoint|api route|handler|controller|service|business logic|cli command|background job|worker|cron job|webhook|migration|sql migration|repository|adapter|bug|crash|exception|null pointer|race condition)\\b",
+        "\\b(?:root[- ]cause|debug and fix|patch the|returns 500|throws typeerror|failing endpoint)\\b",
+        "\\b(?:database|db|schema|sql)\\s+migration\\b"
+      ],
+      "patterns": [
+        "\\b(?:idempotent|pagination endpoint|crud|rest api|graphql resolver|pydantic model|sql query)\\b",
+        "\\b(?:fix (?:this|the) backend|fix (?:this|the) bug|broken api)\\b",
+        "\\b(?:add (?:retry|timeout|error handling|validation))\\b"
+      ],
+      "keywords": [
+        "nirmana",
+        "backend",
+        "endpoint",
+        "migration",
+        "webhook"
+      ],
+      "exclude_patterns": [
+        "\\b(?:css|tailwind|dark mode|color contrast|wcag|animation|tooltip|layout|modal styling|spacing|font|ui polish)\\b",
+        "\\b(?:write (?:unit |e2e |playwright |pytest |vitest )?tests?|make it pass tdd|flaky test|axe-core)\\b",
+        "\\b(?:refactor|dead code|unused export|split oversized|keep behavior unchanged|without changing behavior)\\b",
+        "\\b(?:cve|gitleaks|trivy|semgrep|secret leak|outdated package|security audit|dependency upgrade)\\b",
+        "\\b(?:design architecture|write an adr|explain query plan|n\\+1|bundle bloat)\\b"
+      ]
+    },
+    {
+      "name": "sarvocchata",
+      "stage": "06-ui-craft",
+      "priority": 30,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:design|style|polish|redesign|build|fix|improve|add|audit).{0,30}\\b(?:ui|ux|interface|layout|css|tailwind|design tokens?|theme|dark mode|light mode|typography|font|spacing|padding|navbar|sidebar|modal|drawer|dialog|button|card|form|skeleton|empty state|hover state|focus ring|animation|transition|micro[- ]interaction|responsive|mobile layout|sticky bottom bar)\\b",
+        "\\b(?:wcag|color contrast|a11y|accessibility|screen reader|aria[- ]|keyboard nav|focus trap|prefers-reduced-motion|touch target|44x44|tabular-nums|apple hig|hig craft|design system|ui sdk)\\b"
+      ],
+      "patterns": [
+        "\\b(?:looks ugly|feels cramped|misaligned|overflowing|cuts off on mobile|make it look cleaner|visual hierarchy)\\b",
+        "\\b(?:loading state|error state|8[- ]state|component library|button component|tokens\\.css)\\b",
+        "\\.(?:css|scss|tsx|jsx)\\b.{0,30}\\b(?:style|layout|align|theme|color|spacing|contrast|aria)\\b"
+      ],
+      "keywords": [
+        "sarvocchata",
+        "tailwind",
+        "css",
+        "wcag",
+        "aria",
+        "typography",
+        "ux"
+      ],
+      "exclude_patterns": [
+        "\\b(?:axe-core|playwright test|maestro flow|write (?:a |an )?(?:e2e |unit )?test|jest|vitest)\\b",
+        "\\b(?:backend|sql|database migration|api route|cron job|webhook handler)\\b",
+        "\\b(?:bundle size|tree[- ]shak|lcp|inp|slow render|memory leak)\\b"
+      ]
+    },
+    {
+      "name": "pariksha",
+      "stage": "07-verify",
+      "priority": 25,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:write|add|run|fix|debug).{0,30}\\b(?:tests?|test suite|unit tests?|integration tests?|contract tests?|e2e|end[- ]to[- ]end tests?|smoke tests?|regression tests?|snapshot tests?)\\b",
+        "\\b(?:playwright|@playwright/mcp|playwright mcp|agent[- ]browser|stagehand|maestro|@axe-core/playwright|axe-core|vitest|pytest|cargo test|nextest)\\b",
+        "\\b(?:tdd|red[- ]green[- ]refactor|failing test first|flaky test|test flake|remove sleep|code coverage)\\b"
+      ],
+      "patterns": [
+        "\\b(?:verify.{0,20}(?:in browser|ui flow|keyboard flow|checkout flow)|browser qa|automated a11y gate)\\b",
+        "\\b(?:\\.spec\\.ts|\\.test\\.ts|test_.*\\.py|\\.maestro/)\\b",
+        "\\b(?:test my|check if .* works|reproduce with a test)\\b"
+      ],
+      "keywords": [
+        "pariksha",
+        "playwright",
+        "vitest",
+        "pytest",
+        "maestro",
+        "tdd",
+        "flaky"
+      ],
+      "exclude_patterns": [
+        "\\b(?:trivy|osv-scanner|gitleaks|semgrep|cve|secret scan|vulnerability scan|sbom)\\b",
+        "\\b(?:deploy|rollback|release notes|slo alert)\\b"
+      ]
+    },
+    {
+      "name": "kavach",
+      "stage": "08-security",
+      "priority": 20,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:trivy|osv[- ]scanner|gitleaks|semgrep|npm audit|pnpm audit|cargo audit|pip[- ]audit|sast|sbom|cyclonedx|spdx)\\b",
+        "\\b(?:cve|vulnerability|vulnerabilities|leaked secret|exposed key|api key leak|rotate (?:key|secret|token)|secret scan|supply[- ]chain)\\b",
+        "\\b(?:outdated|stale|vulnerable).{0,25}\\b(?:deps|dependencies|packages|plugins|sdks|base image|actions?)\\b",
+        "\\b(?:pin|audit).{0,20}\\b(?:github actions?|commit sha|sha pins?|dockerfile|renovate|dependabot)\\b",
+        "\\b(?:owasp|xss|csrf|ssrf|sql injection|cors|csp|content[- ]security[- ]policy|authz|authorization bypass|security (?:audit|review|scan|hardening)|pii exposure)\\b"
+      ],
+      "patterns": [
+        "\\b(?:upgrade|bump).{0,20}\\b(?:dependencies|packages|lockfile|plugins)\\b",
+        "\\b(?:audit|vet|check).{0,20}\\b(?:third[- ]party skill|external skill|candidate skill)\\b",
+        "\\b(?:hardcoded (?:secret|credential|password|token))\\b"
+      ],
+      "keywords": [
+        "kavach",
+        "cve",
+        "trivy",
+        "gitleaks",
+        "semgrep",
+        "sbom",
+        "owasp",
+        "renovate"
+      ],
+      "exclude_patterns": [
+        "\\b(?:slow query|lcp|inp|bundle bloat|refactor|dead code)\\b",
+        "\\b(?:find|search|install).{0,20}\\b(?:new|missing) skill\\b"
+      ]
+    },
+    {
+      "name": "vega",
+      "stage": "09-performance",
+      "priority": 30,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:lcp|inp|cls|core web vitals|lighthouse|web vitals)\\b",
+        "\\b(?:n\\+1|explain query plan|explain analyze|missing index|unindexed|slow query|full[- ]table scan|cursor pagination|keyset pagination|offset pagination)\\b",
+        "\\b(?:bundle (?:size|bloat|budget|analyzer)|js bundle too big|code[- ]split|lazy[- ]load|tree[- ]shak)\\b",
+        "\\b(?:memory (?:spike|leak)|cold[- ]start time|frame drops?|scroll jank|janky|r8 shrinking|baseline profile|p95 latency|slow page|slow api|slow endpoint|speed up|too slow)\\b"
+      ],
+      "patterns": [
+        "\\b(?:perf(?:ormance)? (?:budget|regression|audit|profile)|profiling|benchmark latency)\\b",
+        "\\b(?:optimize (?:query|bundle|startup|rendering|load time))\\b"
+      ],
+      "keywords": [
+        "vega",
+        "latency",
+        "lighthouse",
+        "jank",
+        "pagination",
+        "bottleneck"
+      ],
+      "exclude_patterns": [
+        "\\b(?:dead code|unused exports?|rename|split file|formatting|css color|dark mode|wcag)\\b",
+        "\\b(?:security|cve|gitleaks|playwright|unit test)\\b"
+      ]
+    },
+    {
+      "name": "shuddhi",
+      "stage": "10-refactor",
+      "priority": 35,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:refactor|simplify|clean up|cleanup|de[- ]duplicate|deduplicate|untangle|flatten (?:deep )?nesting)\\b",
+        "\\b(?:dead code|unused (?:code|exports?|imports?|files?|deps|dependencies|variables?)|orphan (?:files?|modules?|deps))\\b",
+        "\\b(?:knip|vulture|cargo machete|staticcheck|technical debt|tech debt|code hygiene)\\b",
+        "\\b(?:split (?:this |the )?(?:oversized|huge|giant|big|long|500[- ]line|1000[- ]line) file|rule of three|collapse duplication)\\b"
+      ],
+      "patterns": [
+        "\\b(?:without changing behavior|preserve (?:exact )?behavior|behavior[- ]preserving)\\b",
+        "\\b(?:too much nesting|god file|spaghetti code|hard to read|clean this up)\\b"
+      ],
+      "keywords": [
+        "shuddhi",
+        "refactor",
+        "knip",
+        "vulture",
+        "cleanup"
+      ],
+      "exclude_patterns": [
+        "\\b(?:new feature|add endpoint|fix (?:the )?bug|slow query|n\\+1|lcp|bundle size|cve|outdated)\\b",
+        "\\b(?:design architecture|from scratch|bootstrap|css|dark mode)\\b"
+      ]
+    },
+    {
+      "name": "pravaha",
+      "stage": "11-deploy",
+      "priority": 25,
+      "min_score": 2,
+      "strong_patterns": [
+        "\\b(?:ci/cd|ci pipeline|cd pipeline|github actions? workflow|deploy(?:ment|ing)?|preview env(?:ironment)?|staging env(?:ironment)?|production release|ship to prod|go live)\\b",
+        "\\b(?:rollback|roll back|one[- ]command rollback|canary|staged rollout|zero[- ]downtime|blue[- ]green|release[- ]please|semantic release|changelog automation)\\b",
+        "\\b(?:health (?:check|endpoint)|/health|/ready|readiness probe|structured logs?|slo alert|error alert|uptime monitor|alert fatigue)\\b",
+        "\\b(?:wrangler deploy|docker release|apk release|aab release|play store rollout|testflight|oidc deploy)\\b"
+      ],
+      "patterns": [
+        "\\b(?:\\.github/workflows/|release pipeline|promote to production|automate release)\\b",
+        "\\b(?:monitoring|observability|runbook|post[- ]deploy smoke)\\b"
+      ],
+      "keywords": [
+        "pravaha",
+        "rollback",
+        "deploy",
+        "cicd",
+        "observability",
+        "runbook"
+      ],
+      "exclude_patterns": [
+        "\\b(?:scaffold (?:a )?new|brand[- ]new repo|from scratch|starter ci)\\b",
+        "\\b(?:pin.{0,15}sha|trivy|gitleaks|osv-scanner|semgrep|cve)\\b",
+        "\\b(?:write (?:unit |e2e )?tests?|fix bug|css|dark mode)\\b"
+      ]
+    }
+  ]
+}
